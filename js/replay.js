@@ -56,7 +56,8 @@ export class Replay {
     this.home = o.view || { x0: this.ext.x0, x1: this.ext.x1, y0: this.ext.y0, y1: this.ext.y1 };
     this.t = Math.max(this.data.tStart, Math.min(this.data.tEnd, o.t ?? this.data.tStart)); this.speed = o.speed || 1; this.loop = o.loop || null;
     this.playing = false; this.visible = !io;
-    this.overlays = { lanes: false, boxes: false, solid: false, heads: false, labels: false, ...o.overlays };
+    this.overlays = { lanes: false, boxes: false, solid: false, heads: false, labels: false, changes: true, ...o.overlays };
+    this.changes = o.changes || null; // features of data/sim_changes.json, drawn on the background (under the vehicles)
     this.filter = { kinds: new Set(['car', 'van', 'bus', 'moto', 'ped']), o: '*', d: '*' };
     this.trail = o.trail ?? 3; this.veil = o.veil ?? 0.22;
     this.decorate = o.decorate; this.onTime = o.onTime; this.onState = o.onState; this.onPick = o.onPick;
@@ -180,6 +181,7 @@ export class Replay {
     }
     if (this.veil) { g.fillStyle = `rgba(10,12,16,${this.veil})`; g.fillRect(0, 0, W, H); }
     const z = this.zones, ov = this.overlays;
+    if (this.changes && ov.changes) drawChanges(g, this, this.changes);
     if (z && ov.lanes) this.drawLanes(g);
     if (z && ov.boxes) this.drawBoxes(g);
     if (z && ov.solid) this.drawSolid(g);
@@ -304,6 +306,87 @@ export class Replay {
     g.globalAlpha = 1;
     if (this.decorate) this.decorate(g, this, t);
   }
+}
+
+// ---- proposed physical changes (data/sim_changes.json, scripts/export_changes.py) --------------------------------
+// Colours match web/media/variant_v*.png and the .chg swatches in site.css.
+const CHG = { new: '#19e6a1', removed: '#b4b9bf', keep: '#ffd400', det: 'rgba(255,122,26,.42)' };
+const patterns = new Map();
+function hatch(g, color, dpr, cross) {
+  const key = `${color}|${dpr}|${cross}`;
+  if (!patterns.has(key)) {
+    const s = Math.round(7 * dpr), c = document.createElement('canvas'), x = c.getContext('2d');
+    c.width = c.height = s; x.strokeStyle = color; x.lineWidth = Math.max(1, 1.4 * dpr); x.beginPath();
+    for (const o of [-s, 0, s]) { x.moveTo(o, s); x.lineTo(o + s, 0); if (cross) { x.moveTo(o, 0); x.lineTo(o + s, s); } }
+    x.stroke(); patterns.set(key, g.createPattern(c, 'repeat'));
+  }
+  return patterns.get(key);
+}
+
+function drawTag(g, r, text, x, y, bg, fg) {
+  const d = r.dpr, W = r.bg.width, H = r.bg.height, pad = 4 * d, fs = W / d < 450 ? 9.5 : 10.5;
+  g.font = `700 ${Math.round(fs * d)}px system-ui, sans-serif`; g.textBaseline = 'middle'; g.textAlign = 'center';
+  const w = g.measureText(text).width + 2 * pad, h = (fs + 5) * d;
+  x = Math.max(w / 2 + 2 * d, Math.min(W - w / 2 - 2 * d, x)); y = Math.max(h / 2 + 2 * d, Math.min(H - h / 2 - 2 * d, y));
+  g.fillStyle = bg; g.beginPath(); g.roundRect ? g.roundRect(x - w / 2, y - h / 2, w, h, 3 * d) : g.rect(x - w / 2, y - h / 2, w, h); g.fill();
+  g.fillStyle = fg; g.fillText(text, x, y + 0.5 * d); g.textAlign = 'start';
+}
+
+export function drawChanges(g, r, feats) {
+  const d = r.dpr, of = (k) => feats.filter((f) => f.kind === k), W = r.bg.width, H = r.bg.height;
+  const mid = (pts) => [pts.reduce((a, p) => a + p[0], 0) / pts.length, pts.reduce((a, p) => a + p[1], 0) / pts.length];
+  g.save(); g.lineJoin = 'round';
+  // detector stretches: one path, so overlapping lanes do not stack up
+  const det = of('detector');
+  if (det.length) {
+    g.beginPath();
+    for (const f of det) f.line.forEach(([x, y], i) => (i ? g.lineTo(r.wx(x), r.wy(y)) : g.moveTo(r.wx(x), r.wy(y))));
+    g.lineCap = 'butt'; g.strokeStyle = CHG.det; g.lineWidth = r.px(det[0].width * 0.8, 6); g.stroke();
+  }
+  for (const f of of('crossing_removed')) {
+    r.poly(g, f.polygon); g.fillStyle = 'rgba(16,18,22,.7)'; g.fill(); g.fillStyle = hatch(g, CHG.removed, d, false); g.fill();
+    g.setLineDash([3 * d, 3 * d]); g.strokeStyle = CHG.removed; g.lineWidth = 1.2 * d; g.stroke(); g.setLineDash([]);
+  }
+  g.lineCap = 'butt'; g.setLineDash([2 * d, 3 * d]); g.strokeStyle = CHG.removed; g.lineWidth = r.px(0.35, 2);
+  for (const f of of('stop_removed')) { r.poly(g, f.line, false); g.stroke(); }
+  g.setLineDash([]);
+  for (const f of of('keep_clear')) {
+    r.poly(g, f.polygon); g.fillStyle = 'rgba(255,212,0,.16)'; g.fill(); g.fillStyle = hatch(g, CHG.keep, d, true); g.fill();
+    g.strokeStyle = CHG.keep; g.lineWidth = r.px(0.3, 2); g.stroke();
+  }
+  for (const f of of('line_dashed')) {
+    g.lineCap = 'round'; r.poly(g, f.line, false); g.strokeStyle = 'rgba(43,47,54,.96)'; g.lineWidth = r.px(0.75, 5); g.stroke();
+    const [a, b] = f.dash_m || [3, 3];
+    g.lineCap = 'butt'; g.setLineDash([r.px(a, 6), r.px(b, 5)]); g.strokeStyle = '#fff'; g.lineWidth = r.px(0.22, 2); g.stroke(); g.setLineDash([]);
+  }
+  for (const f of of('crossing_new')) {
+    const [[ax, ay], [bx, by]] = [f.line[0], f.line[f.line.length - 1]], L = Math.hypot(bx - ax, by - ay);
+    const ux = (bx - ax) / L, uy = (by - ay) / L, w = f.width / 2, q = (s, t) => [ax + ux * s - uy * t, ay + uy * s + ux * t];
+    r.poly(g, [q(0, w), q(L, w), q(L, -w), q(0, -w)]); g.fillStyle = 'rgba(4,22,16,.6)'; g.fill();
+    g.strokeStyle = CHG.new; g.lineWidth = 1.5 * d; g.stroke();
+    g.fillStyle = CHG.new; g.beginPath();
+    for (let s = 0.25; s + 0.5 <= L - 0.2; s += 1) {
+      [q(s, w * 0.9), q(s + 0.5, w * 0.9), q(s + 0.5, -w * 0.9), q(s, -w * 0.9)].forEach(([x, y], i) => (i ? g.lineTo(r.wx(x), r.wy(y)) : g.moveTo(r.wx(x), r.wy(y))));
+      g.closePath();
+    }
+    g.fill();
+  }
+  g.lineCap = 'butt';
+  for (const f of of('stop_new')) {
+    r.poly(g, f.line, false); g.strokeStyle = 'rgba(0,0,0,.75)'; g.lineWidth = r.px(0.5, 3) + 2 * d; g.stroke();
+    g.strokeStyle = '#fff'; g.lineWidth = r.px(0.5, 3); g.stroke();
+  }
+  // tags last; a feature beyond the picture gets an arrow at the edge pointing to it
+  for (const f of feats) {
+    if (!f.tag) continue;
+    const [cx, cy] = mid(f.polygon || f.line), x = r.wx(cx), y = r.wy(cy), off = x < 0 || x > W || y < 0 || y > H;
+    const arrow = y < 0 ? '↑' : y > H ? '↓' : x < 0 ? '←' : '→';
+    const isNew = f.kind === 'crossing_new';
+    // new crossing: tag above it; removed one: tag just below its polygon (keeps clear of the edge arrow at the top)
+    const ty = off ? y : isNew ? y - r.px(f.width / 2, 0) - 11 * d : r.wy(Math.min(...f.polygon.map((p) => p[1]))) + 10 * d;
+    drawTag(g, r, off ? `${arrow} ${f.tag} passadeira` : f.tag, x, ty, isNew ? CHG.new : 'rgba(40,43,48,.92)', isNew ? '#05261b' : '#fff');
+  }
+  g.restore();
 }
 
 /** Format footage seconds as m:ss. */

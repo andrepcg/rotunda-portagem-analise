@@ -317,3 +317,22 @@ svg.has-hl .flow:not(.hl) { opacity: .12; }
   .finding .plain { font-size: 1.08rem; }
   body { font-size: 1rem; }
 }
+
+/* simulation: proposed physical changes (legend under the variant player; colours as in js/replay.js drawChanges) */
+.changes-key { grid-column: 1 / -1; font: .85rem/1.45 var(--sans); border-top: 1px solid var(--rule); padding-top: .7rem; }
+.ck-head { display: flex; flex-wrap: wrap; gap: .4rem 1rem; align-items: baseline; margin: 0 0 .5rem; }
+.ck-toggle { display: inline-flex; gap: .4rem; align-items: center; font-weight: 700; white-space: nowrap; cursor: pointer; }
+.ck-toggle input { width: 1.05rem; height: 1.05rem; margin: 0; accent-color: var(--accent); }
+.ck-sum { color: var(--ink-2); }
+.ck-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: .35rem 1.2rem; }
+.ck-list li { display: flex; gap: .6rem; align-items: center; }
+.ck-note { margin: .5rem 0 0; }
+.chg { flex: none; width: 2rem; height: 1rem; border-radius: 3px; background: var(--stage); position: relative; }
+.chg::after { content: ""; position: absolute; inset: 2px; border-radius: 1px; }
+.chg-crossing_new::after { background: repeating-linear-gradient(90deg, #19e6a1 0 3px, transparent 3px 6px); outline: 1.5px solid #19e6a1; }
+.chg-crossing_removed::after { background: repeating-linear-gradient(-45deg, #b4b9bf 0 1.4px, #2a2d33 1.4px 5px); outline: 1px dashed #b4b9bf; }
+.chg-stop_removed::after { inset: 45% 3px auto; height: 0; border-top: 2px dotted #b4b9bf; }
+.chg-stop_new::after { inset: 38% 3px auto; height: 4px; background: #fff; box-shadow: 0 0 0 1px #000; }
+.chg-keep_clear::after { background: repeating-linear-gradient(45deg, #ffd400 0 1.4px, transparent 1.4px 5px), repeating-linear-gradient(-45deg, #ffd400 0 1.4px, transparent 1.4px 5px), rgba(255,212,0,.16); outline: 1.5px solid #ffd400; }
+.chg-detector::after { inset: 2px 0; background: rgba(255,122,26,.6); }
+.chg-line_dashed::after { inset: 40% 3px auto; height: 3px; background: repeating-linear-gradient(90deg, #fff 0 6px, transparent 6px 10px); }

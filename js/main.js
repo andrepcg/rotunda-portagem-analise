@@ -57,9 +57,9 @@ document.addEventListener('click', (e) => { // in-page links into a closed <deta
   if (t && t.tagName === 'DETAILS') t.open = true;
 });
 contentP.then(renderContent).catch(fail('#constatacoes-lista'));
-Promise.all([zonesP, eventsP]).then(([z, ev]) => { S.zones = z; S.ev = ev; initFlows(); initSignals(); }).catch(fail('#fluxos-corpo'));
+Promise.all([zonesP, eventsP, tracksP]).then(([z, ev, tj]) => { S.zones = z; S.ev = ev; S.extent = tj.extent; initFlows(); initSignals(); }).catch(fail('#fluxos-corpo'));
 Promise.all([tracksP, zonesP, eventsP, orthoP, contentP]).then(([tj, z, ev, img, { c }]) => {
-  S.extent = tj.extent; S.ortho = img; S.zones = z; S.ev = ev;
+  S.extent = tj.extent; S.home = tj.analysed || tj.extent; S.ortho = img; S.zones = z; S.ev = ev;
   S.data = prepareTracks(tj, ev.tracks_time_offset_s);
   initHero();
   for (const f of c.findings || []) mountView(f);
@@ -227,6 +227,7 @@ function initHero() {
   const play = $('#hero-play'), scrub = $('#hero-scrub'), clock = $('#hero-clock'), speed = $('#hero-speed'), count = $('#hero-count');
   let lastCount = -1;
   const r = makeReplay(canvas, {
+    view: S.home,
     overlays: { lanes: $('#ov-lanes').checked, boxes: $('#ov-boxes').checked, solid: $('#ov-solid').checked, heads: $('#ov-heads').checked, labels: $('#ov-labels').checked },
     speed: +speed.value, trail: 3,
     onTime: (t) => {
@@ -494,11 +495,11 @@ function viewLink(el, _arg, name) {
 }
 
 // ---- static maps (SVG on the ortho) -------------------------------------------------------
-const EXT = { x0: -45, x1: 50, y0: -35, y1: 45 };
+const E = () => S.extent; // the background image's own extent (tracks.json)
 const pts = (a) => a.map(([x, y]) => `${x},${-y}`).join(' ');
 function mapSvg(view, inner, aria) {
   return `<svg class="map" viewBox="${view.x0} ${-view.y1} ${view.x1 - view.x0} ${view.y1 - view.y0}" role="img" aria-label="${esc(aria)}">
-    <image href="data/ortho.jpg" x="${EXT.x0}" y="${-EXT.y1}" width="${EXT.x1 - EXT.x0}" height="${EXT.y1 - EXT.y0}" preserveAspectRatio="none"/>
+    <image href="data/ortho.jpg" x="${E().x0}" y="${-E().y1}" width="${E().x1 - E().x0}" height="${E().y1 - E().y0}" preserveAspectRatio="none"/>
     <rect x="${view.x0}" y="${-view.y1}" width="${view.x1 - view.x0}" height="${view.y1 - view.y0}" class="veil"/>${inner}</svg>`;
 }
 
@@ -635,6 +636,9 @@ async function initSim() {
   if (block && /em prepara/i.test(block[1])) $('#sim-texto').innerHTML = md(simMd.replace(block[0], '')); // results come from sim_index.json below
   const base = idx.find((s) => /base/i.test(s.scenario)) || idx[0];
   const variants = idx.filter((s) => s !== base);
+  const changes = await getJSON('data/sim_changes.json').catch(() => null); // proposed physical changes per scenario
+  const chOf = (sc) => changes?.scenarios?.[sc] || null;
+  let showChanges = true;
   const cache = new Map();
   const load = (s) => {
     if (!cache.has(s.file)) cache.set(s.file, getJSON(s.file.startsWith('data/') ? s.file : `data/${s.file}`).then((j) => ({ j, d: prepareTracks(j, 0) })));
@@ -645,17 +649,34 @@ async function initSim() {
     <label class="inline">Variante <select id="sim-variant">${variants.map((v, i) => `<option value="${i}">${esc(v.label_pt)}</option>`).join('')}</select></label><div class="pair"></div></div>`));
   if (!variants.length) $('#sim-b').remove();
 
+  /** Legend + "Mostrar alterações" toggle for the physical changes drawn in a scenario's player. */
+  function changesKey(x, reps) {
+    const f = x.changes.features || [], kinds = changes.legend || {};
+    const items = Object.keys(kinds).filter((k) => f.some((o) => o.kind === k));
+    const off = f.find((o) => o.outside && o.kind === 'crossing_new');
+    const key = h(`<div class="changes-key">
+      <p class="ck-head">${items.length ? `<label class="ck-toggle"><input type="checkbox"${showChanges ? ' checked' : ''}> Mostrar alterações</label>` : ''}
+        <span class="ck-sum">${esc(x.changes.summary_pt || '')}</span></p>
+      ${items.length ? `<ul class="ck-list">${items.map((k) => `<li><span class="chg chg-${esc(k)}" aria-hidden="true"></span>${esc(kinds[k])}</li>`).join('')}</ul>` : ''}
+      ${off ? `<p class="muted small ck-note">${esc(off.label.split(',')[0])} fica fora da fotografia aérea: uma seta na margem da imagem indica a direção.</p>` : ''}
+    </div>`);
+    key.querySelector('input')?.addEventListener('change', (e) => { showChanges = e.target.checked; reps.forEach((r) => r.setOverlay('changes', showChanges)); });
+    return key;
+  }
+
   /** Two replays side by side; the left one drives, the right one follows on relative time. */
   async function pair(host, left, right) {
     host.innerHTML = '';
-    const cols = [left, right].map((x) => h(`<div class="pair-col"><p class="pair-label">${esc(x.label)}</p><div class="stage"><canvas role="img" aria-label="${esc(x.label)}"></canvas></div></div>`));
+    const feats = (x) => x.changes?.features || [];
+    const cols = [left, right].map((x) => h(`<div class="pair-col"><p class="pair-label">${esc(x.label)}</p><div class="stage"><canvas role="img" aria-label="${esc(x.label)}${feats(x).length ? `. Alterações desenhadas: ${esc(x.changes.summary_pt)}` : ''}"></canvas></div></div>`));
     host.append(...cols);
     const bar = h(`<div class="mini-bar pair-bar"><button class="btn icon play" type="button"></button><span class="clock"></span><span class="muted small">Os dois lados avançam com o mesmo relógio, a partir do início de cada um.</span></div>`);
     host.append(bar);
-    const view = { x0: -42, x1: 46, y0: -32, y1: 42 };
-    const R = makeReplay($('canvas', cols[1]), { data: right.data, view, trail: 2 });
+    const view = { x0: -52, x1: 62, y0: -48, y1: 62 }; // fits the set-back exit crossings of V1 (NW one is north of the video area)
+    const ch = (x) => ({ changes: feats(x).length ? feats(x) : null, overlays: { changes: showChanges } });
+    const R = makeReplay($('canvas', cols[1]), { data: right.data, view, trail: 2, ...ch(right) });
     const L = makeReplay($('canvas', cols[0]), {
-      data: left.data, view, trail: 2,
+      data: left.data, view, trail: 2, ...ch(left),
       onTime: (t) => {
         const rel = t - left.data.tStart, span = right.data.tEnd - right.data.tStart;
         R.setTime(right.data.tStart + (span > 0 ? rel % span : 0));
@@ -665,6 +686,7 @@ async function initSim() {
     });
     $('.play', bar).addEventListener('click', () => L.toggle());
     playIcon($('.play', bar), false);
+    if (right.variant && right.changes) host.append(changesKey(right, [L, R].filter((r) => r.changes)));
     for (const [x, c] of [[left, cols[0]], [right, cols[1]]]) {
       if (x.assumptions?.length) c.append(h(`<details class="tech"><summary>Pressupostos do modelo</summary><ul>${x.assumptions.map((a) => `<li>${inline(a)}</li>`).join('')}</ul></details>`));
     }
@@ -673,11 +695,11 @@ async function initSim() {
   }
   try {
     const b = await load(base);
-    const bSide = { label: `Modelo: ${base.label_pt}`, data: b.d, assumptions: b.j.assumptions_pt };
+    const bSide = { label: `Modelo: ${base.label_pt}`, data: b.d, assumptions: b.j.assumptions_pt, changes: chOf(base.scenario) };
     await pair($('#sim-a .pair'), { label: 'Real (filmagem)', data: S.data }, bSide);
     const showVariant = async () => {
       const v = variants[+$('#sim-variant').value], vd = await load(v);
-      await pair($('#sim-b .pair'), bSide, { label: `Variante: ${v.label_pt}`, data: vd.d, assumptions: vd.j.assumptions_pt });
+      await pair($('#sim-b .pair'), bSide, { label: `Variante: ${v.label_pt}`, data: vd.d, assumptions: vd.j.assumptions_pt, changes: chOf(v.scenario), variant: true });
     };
     if (variants.length) { $('#sim-variant').addEventListener('change', showVariant); await showVariant(); }
   } catch (e) { console.error(e); el.append(h(`<p class="error">Não foi possível carregar as trajetórias simuladas.</p>`)); }

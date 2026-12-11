@@ -3,6 +3,7 @@
 - data/ortho.jpg    vehicle-free ortho covering `extent` (north up; pixel = (x-x0)/G, (y1-y)/G)
 - data/sim_<scenario>.json  simulated trajectories, SAME schema as tracks.json plus top-level {scenario, label_pt, assumptions_pt[]}
 - data/sim_index.json  [{file, scenario, label_pt, summary:{...numbers...}, range:{...}}]
+- data/sim_changes.json  physical changes per scenario, drawn under the simulated vehicles (scripts/export_changes.py): {extent, legend:{kind:label_pt}, scenarios:{<scenario>:{summary_pt, demand_scale, features:[{kind: crossing_new(line = walking axis, width)|crossing_removed(polygon)|stop_new|stop_removed(line)|keep_clear(polygon)|detector(line, width = lane band)|line_dashed(line, dash_m), label, tag?, arm?, outside? (beyond the ortho)}]}}}
 - data/zones.json   copy of analysis/map/zones_enu.json (lane map, boxes, crossings) for overlays
 - data/events.json  per-claim event lists for animated highlights (solid-line crossings: tid,t,s,dir,legal; box blocks; ring queue episodes)
 - content/pt.json   all text, European Portuguese:
