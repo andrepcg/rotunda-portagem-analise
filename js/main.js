@@ -105,6 +105,7 @@ function renderContent({ c, sample }) {
   if (sample) $('#sample-banner').hidden = false;
   for (const el of document.querySelectorAll('.notice')) { el.textContent = m.notice || ''; el.hidden = !m.notice; }
   if (/^https?:\/\//.test(m.url || '')) $('#site-url').innerHTML = `Endereço: <a href="${esc(m.url)}">${esc(m.url)}</a>`;
+  if (m.author) $('#autor').innerHTML = `Autor: ${esc(m.author)} · <a href="${esc(m.github)}" rel="author">GitHub</a> · <a href="${esc(m.x)}" rel="author">X (@andrepcg)</a>`;
   $('#fluxos-texto').innerHTML = md(c.flows_md);
   $('#faltaria-corpo').innerHTML = md(c.missing_md) || '<p class="placeholder">Em preparação.</p>';
   $('#resumo-corpo').innerHTML = (c.summary || []).map((p) => `<p>${inline(p)}</p>`).join('');
