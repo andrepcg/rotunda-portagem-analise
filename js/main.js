@@ -637,7 +637,7 @@ async function initSim() {
   const variants = idx.filter((s) => s !== base);
   const cache = new Map();
   const load = (s) => {
-    if (!cache.has(s.file)) cache.set(s.file, getJSON(`data/${s.file}`).then((j) => ({ j, d: prepareTracks(j, 0) })));
+    if (!cache.has(s.file)) cache.set(s.file, getJSON(s.file.startsWith('data/') ? s.file : `data/${s.file}`).then((j) => ({ j, d: prepareTracks(j, 0) })));
     return cache.get(s.file);
   };
   el.append(h(`<div class="sim-pair" id="sim-a"><h3 class="h-small">Real vs modelo (${esc(base.label_pt)})</h3><div class="pair"></div></div>`));
@@ -692,17 +692,20 @@ async function initSim() {
     }
     return null;
   };
-  const metrics = [...new Set(idx.flatMap((s) => Object.keys(s.range || {})))];
+  // key metrics only; every metric is in the table below. Titles from the index's own Portuguese labels.
+  const KEY = ['box_stopped_s_per_h.NW', 'box_stopped_s_per_h.SE', 'standing_pct.S_O_outer', 'delay_s.NW->SE', 'metrobus_delay_s.mean', 'gridlock_runs'];
+  const metrics = KEY.filter((k) => idx.some((s) => s.range?.[k]));
+  const lab = (k) => { const r = idx.find((s) => s.range?.[k])?.range[k]; return r?.label_pt ? `${r.label_pt}${r.unit ? ` (${r.unit})` : ''}` : k.replace(/_/g, ' '); };
   const rc = h(`<div class="sim-ranges"><h3 class="h-small">Resultados por cenário (intervalos)</h3></div>`);
   for (const m of metrics) {
     const rows = idx.map((s) => { const r = toRange(s.range?.[m]); return r && { label: s.label_pt, lo: r[0], hi: r[1], color: s === base ? 'var(--ink-3)' : 'var(--accent)' }; }).filter(Boolean);
     if (!rows.length) continue;
-    rc.append(h(`<p class="chart-title">${esc(m.replace(/_/g, ' '))}</p>`));
+    rc.append(h(`<p class="chart-title">${esc(lab(m))}</p>`));
     ranges(rc, rows, { digits: 1 });
   }
   const sumKeys = [...new Set(idx.flatMap((s) => Object.keys(s.summary || {})))];
   if (sumKeys.length) {
-    rc.append(h(`<details class="tech"><summary>Tabela de resultados</summary><div class="table-wrap"><table><thead><tr><th>Cenário</th>${sumKeys.map((k) => `<th>${esc(k.replace(/_/g, ' '))}</th>`).join('')}</tr></thead>
+    rc.append(h(`<details class="tech"><summary>Tabela de resultados</summary><div class="table-wrap"><table><thead><tr><th>Cenário</th>${sumKeys.map((k) => `<th>${esc(lab(k))}</th>`).join('')}</tr></thead>
       <tbody>${idx.map((s) => `<tr><th scope="row">${esc(s.label_pt)}</th>${sumKeys.map((k) => `<td>${esc(typeof s.summary?.[k] === 'number' ? nf(s.summary[k], 1) : JSON.stringify(s.summary?.[k] ?? '–'))}</td>`).join('')}</tr>`).join('')}</tbody></table></div></details>`));
   }
   el.append(rc);

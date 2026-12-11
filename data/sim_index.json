@@ -1,0 +1,1803 @@
+[
+ {
+  "file": "data/sim_base.json",
+  "scenario": "base",
+  "label_pt": "Situação atual (modelo)",
+  "assumptions_pt": [
+   "Rede como construída: passadeiras das saídas a 0–5 m do anel, sem marcação de caixa livre nos cruzamentos do metrobus, linha contínua no lado do rio.",
+   "Modelo de microssimulação SUMO construído sobre a geometria medida (marcações, linhas de paragem, caixas do metrobus). Os resultados são o que o modelo sugere, não medições.",
+   "Procura de veículos: matriz origem–destino medida no vídeo (14:13–14:33, fora de ponta), 2029 veíc./h; chegadas aleatórias.",
+   "Peões: contagens medidas por passadeira (82 a 364 peões/h). Só atravessam com verde; atravessamentos com vermelho não modelados.",
+   "Os tempos dos semáforos não se veem no vídeo. As passadeiras são modeladas com botoneira e cada resultado é um intervalo sobre três regulações plausíveis (verde mínimo para veículos entre chamadas de 60, 90 ou 120 s; 15 s de vermelho para veículos por chamada) e três sementes aleatórias.",
+   "O metrobus tem prioridade nos cruzamentos com o anel (pedido a 45 m), 18 m, sem paragem na Portagem; cerca de 9 passagens/h por sentido.",
+   "Todos os veículos gerais são carros de 5 m (na realidade 18 % são carrinhas, motos, autocarros e pesados).",
+   "O modelo não está validado para filas: reproduz o tempo com veículos parados na via de saída para a ponte, mas exagera outras filas (ver tabela de calibração). Comparações entre cenários são mais fiáveis do que valores absolutos."
+  ],
+  "summary": {
+   "throughput_in_vph.NW": 564,
+   "throughput_in_vph.SE": 941,
+   "throughput_in_vph.BRIDGE": 472,
+   "throughput_out_vph.NW": 640,
+   "throughput_out_vph.SE": 528,
+   "throughput_out_vph.BRIDGE": 782,
+   "delay_s.SE->BRIDGE": 18.4,
+   "delay_s.SE->NW": 14.4,
+   "delay_s.NW->BRIDGE": 12.8,
+   "delay_s.NW->SE": 27.1,
+   "delay_s.BRIDGE->NW": 17.2,
+   "delay_s.BRIDGE->SE": 9.7,
+   "box_stopped_s_per_h.NW": 53,
+   "box_stopped_s_per_h.SE": 3,
+   "metrobus_wait_s.NW": 17.0,
+   "metrobus_wait_s.SE": 17.3,
+   "metrobus_delay_s.mean": 14.9,
+   "standing_pct.S_O_outer": 11.5,
+   "standing_pct.S_inner": 8.4,
+   "standing_pct.N_L1_outer": 4.0,
+   "standing_pct.E_O_outer": 7.6,
+   "exit_queue_max_veh.BRIDGE": 9,
+   "exit_queue_max_veh.NW": 9,
+   "exit_queue_max_veh.SE": 5,
+   "entry_queue_max_m.NW": 95.2,
+   "entry_queue_max_m.SE": 85.4,
+   "entry_queue_max_m.BRIDGE": 54.2,
+   "gridlock_runs": 1
+  },
+  "range": {
+   "throughput_in_vph.NW": {
+    "label_pt": "Entradas, noroeste",
+    "unit": "veíc./h",
+    "min": 543,
+    "median": 564,
+    "max": 586
+   },
+   "throughput_in_vph.SE": {
+    "label_pt": "Entradas, sudeste",
+    "unit": "veíc./h",
+    "min": 932,
+    "median": 941,
+    "max": 957
+   },
+   "throughput_in_vph.BRIDGE": {
+    "label_pt": "Entradas, ponte",
+    "unit": "veíc./h",
+    "min": 467,
+    "median": 472,
+    "max": 557
+   },
+   "throughput_out_vph.NW": {
+    "label_pt": "Saídas, noroeste",
+    "unit": "veíc./h",
+    "min": 617,
+    "median": 640,
+    "max": 644
+   },
+   "throughput_out_vph.SE": {
+    "label_pt": "Saídas, sudeste",
+    "unit": "veíc./h",
+    "min": 525,
+    "median": 528,
+    "max": 602
+   },
+   "throughput_out_vph.BRIDGE": {
+    "label_pt": "Saídas, ponte",
+    "unit": "veíc./h",
+    "min": 777,
+    "median": 782,
+    "max": 818
+   },
+   "delay_s.SE->BRIDGE": {
+    "label_pt": "Atraso médio sudeste → ponte",
+    "unit": "s",
+    "min": 15.26,
+    "median": 18.4,
+    "max": 51.44
+   },
+   "delay_s.SE->NW": {
+    "label_pt": "Atraso médio sudeste → noroeste",
+    "unit": "s",
+    "min": 11.78,
+    "median": 14.4,
+    "max": 19.81
+   },
+   "delay_s.NW->BRIDGE": {
+    "label_pt": "Atraso médio noroeste → ponte",
+    "unit": "s",
+    "min": 11.52,
+    "median": 12.8,
+    "max": 13.53
+   },
+   "delay_s.NW->SE": {
+    "label_pt": "Atraso médio noroeste → sudeste",
+    "unit": "s",
+    "min": 22.34,
+    "median": 27.1,
+    "max": 85.95
+   },
+   "delay_s.BRIDGE->NW": {
+    "label_pt": "Atraso médio ponte → noroeste",
+    "unit": "s",
+    "min": 13.42,
+    "median": 17.2,
+    "max": 44.43
+   },
+   "delay_s.BRIDGE->SE": {
+    "label_pt": "Atraso médio ponte → sudeste",
+    "unit": "s",
+    "min": 8.2,
+    "median": 9.7,
+    "max": 20.46
+   },
+   "box_stopped_s_per_h.NW": {
+    "label_pt": "Caixa do metrobus noroeste ocupada por veículo parado",
+    "unit": "s/h",
+    "min": 13,
+    "median": 53,
+    "max": 435
+   },
+   "box_stopped_s_per_h.SE": {
+    "label_pt": "Caixa do metrobus sudeste ocupada por veículo parado",
+    "unit": "s/h",
+    "min": 0,
+    "median": 3,
+    "max": 293
+   },
+   "metrobus_wait_s.NW": {
+    "label_pt": "Metrobus parado antes do cruzamento noroeste (média por paragem)",
+    "unit": "s",
+    "min": 15.0,
+    "median": 17.0,
+    "max": 20.0
+   },
+   "metrobus_wait_s.SE": {
+    "label_pt": "Metrobus parado antes do cruzamento sudeste (média por paragem)",
+    "unit": "s",
+    "min": 12.0,
+    "median": 17.3,
+    "max": 64.67
+   },
+   "metrobus_delay_s.mean": {
+    "label_pt": "Atraso médio do metrobus na zona",
+    "unit": "s",
+    "min": 12.68,
+    "median": 14.9,
+    "max": 42.62
+   },
+   "standing_pct.S_O_outer": {
+    "label_pt": "Tempo com veículos parados na via de saída para a ponte",
+    "unit": "%",
+    "min": 9.5,
+    "median": 11.5,
+    "max": 15.9
+   },
+   "standing_pct.S_inner": {
+    "label_pt": "Tempo com veículos parados na via interior do lado do rio",
+    "unit": "%",
+    "min": 6.1,
+    "median": 8.4,
+    "max": 18.1
+   },
+   "standing_pct.N_L1_outer": {
+    "label_pt": "Tempo com veículos parados na via exterior (lado da cidade)",
+    "unit": "%",
+    "min": 1.9,
+    "median": 4.0,
+    "max": 8.3
+   },
+   "standing_pct.E_O_outer": {
+    "label_pt": "Tempo com veículos parados na via exterior (topo sudeste)",
+    "unit": "%",
+    "min": 4.6,
+    "median": 7.6,
+    "max": 14.2
+   },
+   "exit_queue_max_veh.BRIDGE": {
+    "label_pt": "Fila máxima para a saída da ponte",
+    "unit": "veíc.",
+    "min": 7,
+    "median": 9,
+    "max": 17
+   },
+   "exit_queue_max_veh.NW": {
+    "label_pt": "Fila máxima para a saída noroeste",
+    "unit": "veíc.",
+    "min": 7,
+    "median": 9,
+    "max": 11
+   },
+   "exit_queue_max_veh.SE": {
+    "label_pt": "Fila máxima para a saída sudeste",
+    "unit": "veíc.",
+    "min": 3,
+    "median": 5,
+    "max": 6
+   },
+   "entry_queue_max_m.NW": {
+    "label_pt": "Fila máxima na entrada noroeste",
+    "unit": "m",
+    "min": 64.9,
+    "median": 95.2,
+    "max": 169.8
+   },
+   "entry_queue_max_m.SE": {
+    "label_pt": "Fila máxima na entrada sudeste",
+    "unit": "m",
+    "min": 62.9,
+    "median": 85.4,
+    "max": 230.7
+   },
+   "entry_queue_max_m.BRIDGE": {
+    "label_pt": "Fila máxima na entrada da ponte",
+    "unit": "m",
+    "min": 31.8,
+    "median": 54.2,
+    "max": 132.2
+   },
+   "gridlock_runs": {
+    "label_pt": "Corridas em que o modelo bloqueou (de 9)",
+    "unit": "corridas",
+    "min": 1,
+    "median": 1,
+    "max": 1,
+    "of": 9
+   }
+  },
+  "validation_pt": [
+   {
+    "label_pt": "Tempo com veículos parados na via de saída para a ponte",
+    "medido": 22.0,
+    "unit": "%",
+    "min": 9.5,
+    "median": 11.5,
+    "max": 15.9
+   },
+   {
+    "label_pt": "Máximo de veículos parados nessa via",
+    "medido": 5,
+    "unit": "veíc.",
+    "min": 5,
+    "median": 5,
+    "max": 6
+   },
+   {
+    "label_pt": "Paragens longas (≥ 17 s) nessa via",
+    "medido": 28.2,
+    "unit": "por hora",
+    "min": 8.7,
+    "median": 14.2,
+    "max": 22.9
+   },
+   {
+    "label_pt": "Caixa do metrobus noroeste ocupada por veículo parado",
+    "medido": 2.8,
+    "unit": "%",
+    "min": 0.6,
+    "median": 2.2,
+    "max": 13.2
+   },
+   {
+    "label_pt": "Caixa do metrobus sudeste ocupada por veículo parado",
+    "medido": 0.9,
+    "unit": "%",
+    "min": 0.0,
+    "median": 0.3,
+    "max": 8.6
+   },
+   {
+    "label_pt": "Tempo com veículos parados, via exterior do lado da cidade (saída noroeste)",
+    "medido": 23.4,
+    "unit": "%",
+    "min": 1.9,
+    "median": 4.0,
+    "max": 8.3
+   },
+   {
+    "label_pt": "Idem, via do meio",
+    "medido": 13.4,
+    "unit": "%",
+    "min": 4.8,
+    "median": 8.8,
+    "max": 17.0
+   },
+   {
+    "label_pt": "Idem, via interior do lado do rio",
+    "medido": 8.0,
+    "unit": "%",
+    "min": 6.1,
+    "median": 8.4,
+    "max": 18.1
+   },
+   {
+    "label_pt": "Idem, via M antes da saída da ponte",
+    "medido": 9.9,
+    "unit": "%",
+    "min": 9.2,
+    "median": 12.4,
+    "max": 17.9
+   },
+   {
+    "label_pt": "Idem, via I (anel, depois da saída da ponte)",
+    "medido": 13.4,
+    "unit": "%",
+    "min": 0.0,
+    "median": 0.2,
+    "max": 0.5
+   },
+   {
+    "label_pt": "Idem, via exterior do topo sudeste",
+    "medido": 22.2,
+    "unit": "%",
+    "min": 4.6,
+    "median": 7.6,
+    "max": 14.2
+   }
+  ]
+ },
+ {
+  "file": "data/sim_v1.json",
+  "scenario": "v1",
+  "label_pt": "V1 – passadeiras das saídas recuadas ~20 m",
+  "assumptions_pt": [
+   "Passadeiras das três saídas deslocadas para que a linha de paragem fique a 20–22 m do bordo do anel (guia InIR: ≥ 20 m).",
+   "Noroeste: cabe antes da paragem de autocarro (que teria de recuar alguns metros). Sudeste: cabe na via de saída. Ponte: a 20 m fica na cabeceira da ponte, onde as duas faixas só estão separadas por linha dupla contínua; exige um refúgio novo (estreitar as 4 vias de ~3,2 m para ~2,75 m) ou uma passadeira única de 13 m que pararia também a entrada (não modelado).",
+   "As passadeiras das entradas e do metrobus ficam onde estão.",
+   "Modelo de microssimulação SUMO construído sobre a geometria medida (marcações, linhas de paragem, caixas do metrobus). Os resultados são o que o modelo sugere, não medições.",
+   "Procura de veículos: matriz origem–destino medida no vídeo (14:13–14:33, fora de ponta), 2029 veíc./h; chegadas aleatórias.",
+   "Peões: contagens medidas por passadeira (82 a 364 peões/h). Só atravessam com verde; atravessamentos com vermelho não modelados.",
+   "Os tempos dos semáforos não se veem no vídeo. As passadeiras são modeladas com botoneira e cada resultado é um intervalo sobre três regulações plausíveis (verde mínimo para veículos entre chamadas de 60, 90 ou 120 s; 15 s de vermelho para veículos por chamada) e três sementes aleatórias.",
+   "O metrobus tem prioridade nos cruzamentos com o anel (pedido a 45 m), 18 m, sem paragem na Portagem; cerca de 9 passagens/h por sentido.",
+   "Todos os veículos gerais são carros de 5 m (na realidade 18 % são carrinhas, motos, autocarros e pesados).",
+   "O modelo não está validado para filas: reproduz o tempo com veículos parados na via de saída para a ponte, mas exagera outras filas (ver tabela de calibração). Comparações entre cenários são mais fiáveis do que valores absolutos."
+  ],
+  "summary": {
+   "throughput_in_vph.NW": 564,
+   "throughput_in_vph.SE": 941,
+   "throughput_in_vph.BRIDGE": 472,
+   "throughput_out_vph.NW": 643,
+   "throughput_out_vph.SE": 531,
+   "throughput_out_vph.BRIDGE": 781,
+   "delay_s.SE->BRIDGE": 17.7,
+   "delay_s.SE->NW": 12.1,
+   "delay_s.NW->BRIDGE": 10.2,
+   "delay_s.NW->SE": 22.4,
+   "delay_s.BRIDGE->NW": 15.1,
+   "delay_s.BRIDGE->SE": 8.7,
+   "box_stopped_s_per_h.NW": 24,
+   "box_stopped_s_per_h.SE": 1,
+   "metrobus_wait_s.NW": 18.0,
+   "metrobus_wait_s.SE": 18.3,
+   "metrobus_delay_s.mean": 13.8,
+   "standing_pct.S_O_outer": 1.8,
+   "standing_pct.S_inner": 3.7,
+   "standing_pct.N_L1_outer": 0.1,
+   "standing_pct.E_O_outer": 1.3,
+   "exit_queue_max_veh.BRIDGE": 9,
+   "exit_queue_max_veh.NW": 6,
+   "exit_queue_max_veh.SE": 6,
+   "entry_queue_max_m.NW": 87.8,
+   "entry_queue_max_m.SE": 100.3,
+   "entry_queue_max_m.BRIDGE": 54.2,
+   "gridlock_runs": 0
+  },
+  "range": {
+   "throughput_in_vph.NW": {
+    "label_pt": "Entradas, noroeste",
+    "unit": "veíc./h",
+    "min": 543,
+    "median": 564,
+    "max": 586
+   },
+   "throughput_in_vph.SE": {
+    "label_pt": "Entradas, sudeste",
+    "unit": "veíc./h",
+    "min": 932,
+    "median": 941,
+    "max": 957
+   },
+   "throughput_in_vph.BRIDGE": {
+    "label_pt": "Entradas, ponte",
+    "unit": "veíc./h",
+    "min": 467,
+    "median": 472,
+    "max": 557
+   },
+   "throughput_out_vph.NW": {
+    "label_pt": "Saídas, noroeste",
+    "unit": "veíc./h",
+    "min": 617,
+    "median": 643,
+    "max": 648
+   },
+   "throughput_out_vph.SE": {
+    "label_pt": "Saídas, sudeste",
+    "unit": "veíc./h",
+    "min": 525,
+    "median": 531,
+    "max": 604
+   },
+   "throughput_out_vph.BRIDGE": {
+    "label_pt": "Saídas, ponte",
+    "unit": "veíc./h",
+    "min": 778,
+    "median": 781,
+    "max": 818
+   },
+   "delay_s.SE->BRIDGE": {
+    "label_pt": "Atraso médio sudeste → ponte",
+    "unit": "s",
+    "min": 15.81,
+    "median": 17.7,
+    "max": 21.43
+   },
+   "delay_s.SE->NW": {
+    "label_pt": "Atraso médio sudeste → noroeste",
+    "unit": "s",
+    "min": 10.98,
+    "median": 12.1,
+    "max": 14.37
+   },
+   "delay_s.NW->BRIDGE": {
+    "label_pt": "Atraso médio noroeste → ponte",
+    "unit": "s",
+    "min": 9.02,
+    "median": 10.2,
+    "max": 12.0
+   },
+   "delay_s.NW->SE": {
+    "label_pt": "Atraso médio noroeste → sudeste",
+    "unit": "s",
+    "min": 19.74,
+    "median": 22.4,
+    "max": 27.42
+   },
+   "delay_s.BRIDGE->NW": {
+    "label_pt": "Atraso médio ponte → noroeste",
+    "unit": "s",
+    "min": 12.97,
+    "median": 15.1,
+    "max": 18.11
+   },
+   "delay_s.BRIDGE->SE": {
+    "label_pt": "Atraso médio ponte → sudeste",
+    "unit": "s",
+    "min": 7.55,
+    "median": 8.7,
+    "max": 9.94
+   },
+   "box_stopped_s_per_h.NW": {
+    "label_pt": "Caixa do metrobus noroeste ocupada por veículo parado",
+    "unit": "s/h",
+    "min": 2,
+    "median": 24,
+    "max": 40
+   },
+   "box_stopped_s_per_h.SE": {
+    "label_pt": "Caixa do metrobus sudeste ocupada por veículo parado",
+    "unit": "s/h",
+    "min": 1,
+    "median": 1,
+    "max": 7
+   },
+   "metrobus_wait_s.NW": {
+    "label_pt": "Metrobus parado antes do cruzamento noroeste (média por paragem)",
+    "unit": "s",
+    "min": 15.5,
+    "median": 18.0,
+    "max": 20.5
+   },
+   "metrobus_wait_s.SE": {
+    "label_pt": "Metrobus parado antes do cruzamento sudeste (média por paragem)",
+    "unit": "s",
+    "min": 0,
+    "median": 18.3,
+    "max": 20.5
+   },
+   "metrobus_delay_s.mean": {
+    "label_pt": "Atraso médio do metrobus na zona",
+    "unit": "s",
+    "min": 11.52,
+    "median": 13.8,
+    "max": 15.29
+   },
+   "standing_pct.S_O_outer": {
+    "label_pt": "Tempo com veículos parados na via de saída para a ponte",
+    "unit": "%",
+    "min": 1.2,
+    "median": 1.8,
+    "max": 2.5
+   },
+   "standing_pct.S_inner": {
+    "label_pt": "Tempo com veículos parados na via interior do lado do rio",
+    "unit": "%",
+    "min": 2.3,
+    "median": 3.7,
+    "max": 5.0
+   },
+   "standing_pct.N_L1_outer": {
+    "label_pt": "Tempo com veículos parados na via exterior (lado da cidade)",
+    "unit": "%",
+    "min": 0.1,
+    "median": 0.1,
+    "max": 0.3
+   },
+   "standing_pct.E_O_outer": {
+    "label_pt": "Tempo com veículos parados na via exterior (topo sudeste)",
+    "unit": "%",
+    "min": 0.9,
+    "median": 1.3,
+    "max": 2.2
+   },
+   "exit_queue_max_veh.BRIDGE": {
+    "label_pt": "Fila máxima para a saída da ponte",
+    "unit": "veíc.",
+    "min": 8,
+    "median": 9,
+    "max": 12
+   },
+   "exit_queue_max_veh.NW": {
+    "label_pt": "Fila máxima para a saída noroeste",
+    "unit": "veíc.",
+    "min": 4,
+    "median": 6,
+    "max": 9
+   },
+   "exit_queue_max_veh.SE": {
+    "label_pt": "Fila máxima para a saída sudeste",
+    "unit": "veíc.",
+    "min": 4,
+    "median": 6,
+    "max": 8
+   },
+   "entry_queue_max_m.NW": {
+    "label_pt": "Fila máxima na entrada noroeste",
+    "unit": "m",
+    "min": 45.5,
+    "median": 87.8,
+    "max": 102.6
+   },
+   "entry_queue_max_m.SE": {
+    "label_pt": "Fila máxima na entrada sudeste",
+    "unit": "m",
+    "min": 85.4,
+    "median": 100.3,
+    "max": 230.7
+   },
+   "entry_queue_max_m.BRIDGE": {
+    "label_pt": "Fila máxima na entrada da ponte",
+    "unit": "m",
+    "min": 39.2,
+    "median": 54.2,
+    "max": 80.1
+   },
+   "gridlock_runs": {
+    "label_pt": "Corridas em que o modelo bloqueou (de 9)",
+    "unit": "corridas",
+    "min": 0,
+    "median": 0,
+    "max": 0,
+    "of": 9
+   }
+  }
+ },
+ {
+  "file": "data/sim_v2.json",
+  "scenario": "v2",
+  "label_pt": "V2 – caixas do metrobus livres + detetor de fila",
+  "assumptions_pt": [
+   "Marcação de caixa livre nas duas caixas do metrobus e um detetor de fila: o semáforo do anel antes de cada caixa passa a vermelho enquanto há um veículo parado nos 7 m a seguir à caixa, nessa via.",
+   "O efeito da marcação em si (mais respeito dos condutores) não está modelado; só o detetor.",
+   "Modelo de microssimulação SUMO construído sobre a geometria medida (marcações, linhas de paragem, caixas do metrobus). Os resultados são o que o modelo sugere, não medições.",
+   "Procura de veículos: matriz origem–destino medida no vídeo (14:13–14:33, fora de ponta), 2029 veíc./h; chegadas aleatórias.",
+   "Peões: contagens medidas por passadeira (82 a 364 peões/h). Só atravessam com verde; atravessamentos com vermelho não modelados.",
+   "Os tempos dos semáforos não se veem no vídeo. As passadeiras são modeladas com botoneira e cada resultado é um intervalo sobre três regulações plausíveis (verde mínimo para veículos entre chamadas de 60, 90 ou 120 s; 15 s de vermelho para veículos por chamada) e três sementes aleatórias.",
+   "O metrobus tem prioridade nos cruzamentos com o anel (pedido a 45 m), 18 m, sem paragem na Portagem; cerca de 9 passagens/h por sentido.",
+   "Todos os veículos gerais são carros de 5 m (na realidade 18 % são carrinhas, motos, autocarros e pesados).",
+   "O modelo não está validado para filas: reproduz o tempo com veículos parados na via de saída para a ponte, mas exagera outras filas (ver tabela de calibração). Comparações entre cenários são mais fiáveis do que valores absolutos."
+  ],
+  "summary": {
+   "throughput_in_vph.NW": 564,
+   "throughput_in_vph.SE": 941,
+   "throughput_in_vph.BRIDGE": 472,
+   "throughput_out_vph.NW": 636,
+   "throughput_out_vph.SE": 528,
+   "throughput_out_vph.BRIDGE": 781,
+   "delay_s.SE->BRIDGE": 18.3,
+   "delay_s.SE->NW": 15.2,
+   "delay_s.NW->BRIDGE": 13.4,
+   "delay_s.NW->SE": 28.3,
+   "delay_s.BRIDGE->NW": 18.3,
+   "delay_s.BRIDGE->SE": 10.5,
+   "box_stopped_s_per_h.NW": 63,
+   "box_stopped_s_per_h.SE": 3,
+   "metrobus_wait_s.NW": 20.0,
+   "metrobus_wait_s.SE": 18.0,
+   "metrobus_delay_s.mean": 14.3,
+   "standing_pct.S_O_outer": 14.1,
+   "standing_pct.S_inner": 8.7,
+   "standing_pct.N_L1_outer": 4.4,
+   "standing_pct.E_O_outer": 9.8,
+   "exit_queue_max_veh.BRIDGE": 9,
+   "exit_queue_max_veh.NW": 9,
+   "exit_queue_max_veh.SE": 5,
+   "entry_queue_max_m.NW": 110.1,
+   "entry_queue_max_m.SE": 92.9,
+   "entry_queue_max_m.BRIDGE": 61.6,
+   "gridlock_runs": 3
+  },
+  "range": {
+   "throughput_in_vph.NW": {
+    "label_pt": "Entradas, noroeste",
+    "unit": "veíc./h",
+    "min": 543,
+    "median": 564,
+    "max": 586
+   },
+   "throughput_in_vph.SE": {
+    "label_pt": "Entradas, sudeste",
+    "unit": "veíc./h",
+    "min": 871,
+    "median": 941,
+    "max": 957
+   },
+   "throughput_in_vph.BRIDGE": {
+    "label_pt": "Entradas, ponte",
+    "unit": "veíc./h",
+    "min": 467,
+    "median": 472,
+    "max": 557
+   },
+   "throughput_out_vph.NW": {
+    "label_pt": "Saídas, noroeste",
+    "unit": "veíc./h",
+    "min": 602,
+    "median": 636,
+    "max": 643
+   },
+   "throughput_out_vph.SE": {
+    "label_pt": "Saídas, sudeste",
+    "unit": "veíc./h",
+    "min": 513,
+    "median": 528,
+    "max": 604
+   },
+   "throughput_out_vph.BRIDGE": {
+    "label_pt": "Saídas, ponte",
+    "unit": "veíc./h",
+    "min": 713,
+    "median": 781,
+    "max": 818
+   },
+   "delay_s.SE->BRIDGE": {
+    "label_pt": "Atraso médio sudeste → ponte",
+    "unit": "s",
+    "min": 14.78,
+    "median": 18.3,
+    "max": 49.7
+   },
+   "delay_s.SE->NW": {
+    "label_pt": "Atraso médio sudeste → noroeste",
+    "unit": "s",
+    "min": 12.13,
+    "median": 15.2,
+    "max": 27.15
+   },
+   "delay_s.NW->BRIDGE": {
+    "label_pt": "Atraso médio noroeste → ponte",
+    "unit": "s",
+    "min": 12.12,
+    "median": 13.4,
+    "max": 37.83
+   },
+   "delay_s.NW->SE": {
+    "label_pt": "Atraso médio noroeste → sudeste",
+    "unit": "s",
+    "min": 23.11,
+    "median": 28.3,
+    "max": 133.49
+   },
+   "delay_s.BRIDGE->NW": {
+    "label_pt": "Atraso médio ponte → noroeste",
+    "unit": "s",
+    "min": 15.34,
+    "median": 18.3,
+    "max": 44.76
+   },
+   "delay_s.BRIDGE->SE": {
+    "label_pt": "Atraso médio ponte → sudeste",
+    "unit": "s",
+    "min": 8.25,
+    "median": 10.5,
+    "max": 21.2
+   },
+   "box_stopped_s_per_h.NW": {
+    "label_pt": "Caixa do metrobus noroeste ocupada por veículo parado",
+    "unit": "s/h",
+    "min": 14,
+    "median": 63,
+    "max": 406
+   },
+   "box_stopped_s_per_h.SE": {
+    "label_pt": "Caixa do metrobus sudeste ocupada por veículo parado",
+    "unit": "s/h",
+    "min": 0,
+    "median": 3,
+    "max": 20
+   },
+   "metrobus_wait_s.NW": {
+    "label_pt": "Metrobus parado antes do cruzamento noroeste (média por paragem)",
+    "unit": "s",
+    "min": 15.0,
+    "median": 20.0,
+    "max": 91.5
+   },
+   "metrobus_wait_s.SE": {
+    "label_pt": "Metrobus parado antes do cruzamento sudeste (média por paragem)",
+    "unit": "s",
+    "min": 14.0,
+    "median": 18.0,
+    "max": 21.5
+   },
+   "metrobus_delay_s.mean": {
+    "label_pt": "Atraso médio do metrobus na zona",
+    "unit": "s",
+    "min": 12.2,
+    "median": 14.3,
+    "max": 27.49
+   },
+   "standing_pct.S_O_outer": {
+    "label_pt": "Tempo com veículos parados na via de saída para a ponte",
+    "unit": "%",
+    "min": 9.6,
+    "median": 14.1,
+    "max": 23.1
+   },
+   "standing_pct.S_inner": {
+    "label_pt": "Tempo com veículos parados na via interior do lado do rio",
+    "unit": "%",
+    "min": 7.4,
+    "median": 8.7,
+    "max": 25.3
+   },
+   "standing_pct.N_L1_outer": {
+    "label_pt": "Tempo com veículos parados na via exterior (lado da cidade)",
+    "unit": "%",
+    "min": 2.7,
+    "median": 4.4,
+    "max": 8.0
+   },
+   "standing_pct.E_O_outer": {
+    "label_pt": "Tempo com veículos parados na via exterior (topo sudeste)",
+    "unit": "%",
+    "min": 4.6,
+    "median": 9.8,
+    "max": 22.9
+   },
+   "exit_queue_max_veh.BRIDGE": {
+    "label_pt": "Fila máxima para a saída da ponte",
+    "unit": "veíc.",
+    "min": 8,
+    "median": 9,
+    "max": 13
+   },
+   "exit_queue_max_veh.NW": {
+    "label_pt": "Fila máxima para a saída noroeste",
+    "unit": "veíc.",
+    "min": 8,
+    "median": 9,
+    "max": 11
+   },
+   "exit_queue_max_veh.SE": {
+    "label_pt": "Fila máxima para a saída sudeste",
+    "unit": "veíc.",
+    "min": 4,
+    "median": 5,
+    "max": 8
+   },
+   "entry_queue_max_m.NW": {
+    "label_pt": "Fila máxima na entrada noroeste",
+    "unit": "m",
+    "min": 65.2,
+    "median": 110.1,
+    "max": 169.8
+   },
+   "entry_queue_max_m.SE": {
+    "label_pt": "Fila máxima na entrada sudeste",
+    "unit": "m",
+    "min": 77.9,
+    "median": 92.9,
+    "max": 230.7
+   },
+   "entry_queue_max_m.BRIDGE": {
+    "label_pt": "Fila máxima na entrada da ponte",
+    "unit": "m",
+    "min": 39.2,
+    "median": 61.6,
+    "max": 207.7
+   },
+   "gridlock_runs": {
+    "label_pt": "Corridas em que o modelo bloqueou (de 9)",
+    "unit": "corridas",
+    "min": 3,
+    "median": 3,
+    "max": 3,
+    "of": 9
+   }
+  }
+ },
+ {
+  "file": "data/sim_v3.json",
+  "scenario": "v3",
+  "label_pt": "V3 – linha descontínua no lado do rio",
+  "assumptions_pt": [
+   "Linha entre as duas vias do lado do rio (32 m, da caixa noroeste à saída da ponte) pintada descontínua: mudança de via permitida nos dois sentidos, pelo que as duas vias da entrada noroeste e a via interior podem chegar legalmente à ponte e ao sudeste. A curva do lado noroeste continua contínua.",
+   "Modelo de microssimulação SUMO construído sobre a geometria medida (marcações, linhas de paragem, caixas do metrobus). Os resultados são o que o modelo sugere, não medições.",
+   "Procura de veículos: matriz origem–destino medida no vídeo (14:13–14:33, fora de ponta), 2029 veíc./h; chegadas aleatórias.",
+   "Peões: contagens medidas por passadeira (82 a 364 peões/h). Só atravessam com verde; atravessamentos com vermelho não modelados.",
+   "Os tempos dos semáforos não se veem no vídeo. As passadeiras são modeladas com botoneira e cada resultado é um intervalo sobre três regulações plausíveis (verde mínimo para veículos entre chamadas de 60, 90 ou 120 s; 15 s de vermelho para veículos por chamada) e três sementes aleatórias.",
+   "O metrobus tem prioridade nos cruzamentos com o anel (pedido a 45 m), 18 m, sem paragem na Portagem; cerca de 9 passagens/h por sentido.",
+   "Todos os veículos gerais são carros de 5 m (na realidade 18 % são carrinhas, motos, autocarros e pesados).",
+   "O modelo não está validado para filas: reproduz o tempo com veículos parados na via de saída para a ponte, mas exagera outras filas (ver tabela de calibração). Comparações entre cenários são mais fiáveis do que valores absolutos."
+  ],
+  "summary": {
+   "throughput_in_vph.NW": 564,
+   "throughput_in_vph.SE": 941,
+   "throughput_in_vph.BRIDGE": 472,
+   "throughput_out_vph.NW": 640,
+   "throughput_out_vph.SE": 531,
+   "throughput_out_vph.BRIDGE": 781,
+   "delay_s.SE->BRIDGE": 17.4,
+   "delay_s.SE->NW": 13.3,
+   "delay_s.NW->BRIDGE": 10.7,
+   "delay_s.NW->SE": 27.3,
+   "delay_s.BRIDGE->NW": 17.7,
+   "delay_s.BRIDGE->SE": 9.1,
+   "box_stopped_s_per_h.NW": 71,
+   "box_stopped_s_per_h.SE": 1,
+   "metrobus_wait_s.NW": 19.0,
+   "metrobus_wait_s.SE": 19.0,
+   "metrobus_delay_s.mean": 14.3,
+   "standing_pct.S_O_outer": 12.2,
+   "standing_pct.S_inner": 10.3,
+   "standing_pct.N_L1_outer": 2.9,
+   "standing_pct.E_O_outer": 7.1,
+   "exit_queue_max_veh.BRIDGE": 9,
+   "exit_queue_max_veh.NW": 8,
+   "exit_queue_max_veh.SE": 4,
+   "entry_queue_max_m.NW": 83.0,
+   "entry_queue_max_m.SE": 92.9,
+   "entry_queue_max_m.BRIDGE": 54.2,
+   "gridlock_runs": 0
+  },
+  "range": {
+   "throughput_in_vph.NW": {
+    "label_pt": "Entradas, noroeste",
+    "unit": "veíc./h",
+    "min": 543,
+    "median": 564,
+    "max": 586
+   },
+   "throughput_in_vph.SE": {
+    "label_pt": "Entradas, sudeste",
+    "unit": "veíc./h",
+    "min": 932,
+    "median": 941,
+    "max": 957
+   },
+   "throughput_in_vph.BRIDGE": {
+    "label_pt": "Entradas, ponte",
+    "unit": "veíc./h",
+    "min": 467,
+    "median": 472,
+    "max": 557
+   },
+   "throughput_out_vph.NW": {
+    "label_pt": "Saídas, noroeste",
+    "unit": "veíc./h",
+    "min": 617,
+    "median": 640,
+    "max": 644
+   },
+   "throughput_out_vph.SE": {
+    "label_pt": "Saídas, sudeste",
+    "unit": "veíc./h",
+    "min": 524,
+    "median": 531,
+    "max": 604
+   },
+   "throughput_out_vph.BRIDGE": {
+    "label_pt": "Saídas, ponte",
+    "unit": "veíc./h",
+    "min": 777,
+    "median": 781,
+    "max": 818
+   },
+   "delay_s.SE->BRIDGE": {
+    "label_pt": "Atraso médio sudeste → ponte",
+    "unit": "s",
+    "min": 15.68,
+    "median": 17.4,
+    "max": 23.04
+   },
+   "delay_s.SE->NW": {
+    "label_pt": "Atraso médio sudeste → noroeste",
+    "unit": "s",
+    "min": 11.61,
+    "median": 13.3,
+    "max": 16.25
+   },
+   "delay_s.NW->BRIDGE": {
+    "label_pt": "Atraso médio noroeste → ponte",
+    "unit": "s",
+    "min": 8.97,
+    "median": 10.7,
+    "max": 11.73
+   },
+   "delay_s.NW->SE": {
+    "label_pt": "Atraso médio noroeste → sudeste",
+    "unit": "s",
+    "min": 24.93,
+    "median": 27.3,
+    "max": 32.7
+   },
+   "delay_s.BRIDGE->NW": {
+    "label_pt": "Atraso médio ponte → noroeste",
+    "unit": "s",
+    "min": 14.54,
+    "median": 17.7,
+    "max": 20.55
+   },
+   "delay_s.BRIDGE->SE": {
+    "label_pt": "Atraso médio ponte → sudeste",
+    "unit": "s",
+    "min": 7.99,
+    "median": 9.1,
+    "max": 10.6
+   },
+   "box_stopped_s_per_h.NW": {
+    "label_pt": "Caixa do metrobus noroeste ocupada por veículo parado",
+    "unit": "s/h",
+    "min": 44,
+    "median": 71,
+    "max": 112
+   },
+   "box_stopped_s_per_h.SE": {
+    "label_pt": "Caixa do metrobus sudeste ocupada por veículo parado",
+    "unit": "s/h",
+    "min": 0,
+    "median": 1,
+    "max": 11
+   },
+   "metrobus_wait_s.NW": {
+    "label_pt": "Metrobus parado antes do cruzamento noroeste (média por paragem)",
+    "unit": "s",
+    "min": 14.0,
+    "median": 19.0,
+    "max": 19.0
+   },
+   "metrobus_wait_s.SE": {
+    "label_pt": "Metrobus parado antes do cruzamento sudeste (média por paragem)",
+    "unit": "s",
+    "min": 16.5,
+    "median": 19.0,
+    "max": 21.0
+   },
+   "metrobus_delay_s.mean": {
+    "label_pt": "Atraso médio do metrobus na zona",
+    "unit": "s",
+    "min": 11.74,
+    "median": 14.3,
+    "max": 16.01
+   },
+   "standing_pct.S_O_outer": {
+    "label_pt": "Tempo com veículos parados na via de saída para a ponte",
+    "unit": "%",
+    "min": 8.8,
+    "median": 12.2,
+    "max": 14.6
+   },
+   "standing_pct.S_inner": {
+    "label_pt": "Tempo com veículos parados na via interior do lado do rio",
+    "unit": "%",
+    "min": 7.0,
+    "median": 10.3,
+    "max": 14.9
+   },
+   "standing_pct.N_L1_outer": {
+    "label_pt": "Tempo com veículos parados na via exterior (lado da cidade)",
+    "unit": "%",
+    "min": 2.1,
+    "median": 2.9,
+    "max": 7.4
+   },
+   "standing_pct.E_O_outer": {
+    "label_pt": "Tempo com veículos parados na via exterior (topo sudeste)",
+    "unit": "%",
+    "min": 5.1,
+    "median": 7.1,
+    "max": 9.5
+   },
+   "exit_queue_max_veh.BRIDGE": {
+    "label_pt": "Fila máxima para a saída da ponte",
+    "unit": "veíc.",
+    "min": 7,
+    "median": 9,
+    "max": 10
+   },
+   "exit_queue_max_veh.NW": {
+    "label_pt": "Fila máxima para a saída noroeste",
+    "unit": "veíc.",
+    "min": 6,
+    "median": 8,
+    "max": 11
+   },
+   "exit_queue_max_veh.SE": {
+    "label_pt": "Fila máxima para a saída sudeste",
+    "unit": "veíc.",
+    "min": 3,
+    "median": 4,
+    "max": 6
+   },
+   "entry_queue_max_m.NW": {
+    "label_pt": "Fila máxima na entrada noroeste",
+    "unit": "m",
+    "min": 68.0,
+    "median": 83.0,
+    "max": 110.1
+   },
+   "entry_queue_max_m.SE": {
+    "label_pt": "Fila máxima na entrada sudeste",
+    "unit": "m",
+    "min": 70.4,
+    "median": 92.9,
+    "max": 230.7
+   },
+   "entry_queue_max_m.BRIDGE": {
+    "label_pt": "Fila máxima na entrada da ponte",
+    "unit": "m",
+    "min": 39.2,
+    "median": 54.2,
+    "max": 80.2
+   },
+   "gridlock_runs": {
+    "label_pt": "Corridas em que o modelo bloqueou (de 9)",
+    "unit": "corridas",
+    "min": 0,
+    "median": 0,
+    "max": 0,
+    "of": 9
+   }
+  }
+ },
+ {
+  "file": "data/sim_v4.json",
+  "scenario": "v4",
+  "label_pt": "V4 – V1 + V2 + V3",
+  "assumptions_pt": [
+   "V1 + V2 + V3 em conjunto.",
+   "Modelo de microssimulação SUMO construído sobre a geometria medida (marcações, linhas de paragem, caixas do metrobus). Os resultados são o que o modelo sugere, não medições.",
+   "Procura de veículos: matriz origem–destino medida no vídeo (14:13–14:33, fora de ponta), 2029 veíc./h; chegadas aleatórias.",
+   "Peões: contagens medidas por passadeira (82 a 364 peões/h). Só atravessam com verde; atravessamentos com vermelho não modelados.",
+   "Os tempos dos semáforos não se veem no vídeo. As passadeiras são modeladas com botoneira e cada resultado é um intervalo sobre três regulações plausíveis (verde mínimo para veículos entre chamadas de 60, 90 ou 120 s; 15 s de vermelho para veículos por chamada) e três sementes aleatórias.",
+   "O metrobus tem prioridade nos cruzamentos com o anel (pedido a 45 m), 18 m, sem paragem na Portagem; cerca de 9 passagens/h por sentido.",
+   "Todos os veículos gerais são carros de 5 m (na realidade 18 % são carrinhas, motos, autocarros e pesados).",
+   "O modelo não está validado para filas: reproduz o tempo com veículos parados na via de saída para a ponte, mas exagera outras filas (ver tabela de calibração). Comparações entre cenários são mais fiáveis do que valores absolutos."
+  ],
+  "summary": {
+   "throughput_in_vph.NW": 564,
+   "throughput_in_vph.SE": 941,
+   "throughput_in_vph.BRIDGE": 472,
+   "throughput_out_vph.NW": 640,
+   "throughput_out_vph.SE": 532,
+   "throughput_out_vph.BRIDGE": 781,
+   "delay_s.SE->BRIDGE": 17.4,
+   "delay_s.SE->NW": 12.6,
+   "delay_s.NW->BRIDGE": 9.9,
+   "delay_s.NW->SE": 22.1,
+   "delay_s.BRIDGE->NW": 15.6,
+   "delay_s.BRIDGE->SE": 9.1,
+   "box_stopped_s_per_h.NW": 14,
+   "box_stopped_s_per_h.SE": 0,
+   "metrobus_wait_s.NW": 18.5,
+   "metrobus_wait_s.SE": 18.5,
+   "metrobus_delay_s.mean": 14.2,
+   "standing_pct.S_O_outer": 2.4,
+   "standing_pct.S_inner": 3.4,
+   "standing_pct.N_L1_outer": 0.1,
+   "standing_pct.E_O_outer": 1.5,
+   "exit_queue_max_veh.BRIDGE": 9,
+   "exit_queue_max_veh.NW": 6,
+   "exit_queue_max_veh.SE": 6,
+   "entry_queue_max_m.NW": 79.9,
+   "entry_queue_max_m.SE": 100.4,
+   "entry_queue_max_m.BRIDGE": 54.2,
+   "gridlock_runs": 0
+  },
+  "range": {
+   "throughput_in_vph.NW": {
+    "label_pt": "Entradas, noroeste",
+    "unit": "veíc./h",
+    "min": 543,
+    "median": 564,
+    "max": 586
+   },
+   "throughput_in_vph.SE": {
+    "label_pt": "Entradas, sudeste",
+    "unit": "veíc./h",
+    "min": 932,
+    "median": 941,
+    "max": 957
+   },
+   "throughput_in_vph.BRIDGE": {
+    "label_pt": "Entradas, ponte",
+    "unit": "veíc./h",
+    "min": 467,
+    "median": 472,
+    "max": 557
+   },
+   "throughput_out_vph.NW": {
+    "label_pt": "Saídas, noroeste",
+    "unit": "veíc./h",
+    "min": 617,
+    "median": 640,
+    "max": 648
+   },
+   "throughput_out_vph.SE": {
+    "label_pt": "Saídas, sudeste",
+    "unit": "veíc./h",
+    "min": 524,
+    "median": 532,
+    "max": 607
+   },
+   "throughput_out_vph.BRIDGE": {
+    "label_pt": "Saídas, ponte",
+    "unit": "veíc./h",
+    "min": 779,
+    "median": 781,
+    "max": 818
+   },
+   "delay_s.SE->BRIDGE": {
+    "label_pt": "Atraso médio sudeste → ponte",
+    "unit": "s",
+    "min": 15.54,
+    "median": 17.4,
+    "max": 21.41
+   },
+   "delay_s.SE->NW": {
+    "label_pt": "Atraso médio sudeste → noroeste",
+    "unit": "s",
+    "min": 10.65,
+    "median": 12.6,
+    "max": 13.69
+   },
+   "delay_s.NW->BRIDGE": {
+    "label_pt": "Atraso médio noroeste → ponte",
+    "unit": "s",
+    "min": 8.29,
+    "median": 9.9,
+    "max": 12.01
+   },
+   "delay_s.NW->SE": {
+    "label_pt": "Atraso médio noroeste → sudeste",
+    "unit": "s",
+    "min": 17.91,
+    "median": 22.1,
+    "max": 27.09
+   },
+   "delay_s.BRIDGE->NW": {
+    "label_pt": "Atraso médio ponte → noroeste",
+    "unit": "s",
+    "min": 13.37,
+    "median": 15.6,
+    "max": 17.28
+   },
+   "delay_s.BRIDGE->SE": {
+    "label_pt": "Atraso médio ponte → sudeste",
+    "unit": "s",
+    "min": 7.64,
+    "median": 9.1,
+    "max": 10.27
+   },
+   "box_stopped_s_per_h.NW": {
+    "label_pt": "Caixa do metrobus noroeste ocupada por veículo parado",
+    "unit": "s/h",
+    "min": 0,
+    "median": 14,
+    "max": 29
+   },
+   "box_stopped_s_per_h.SE": {
+    "label_pt": "Caixa do metrobus sudeste ocupada por veículo parado",
+    "unit": "s/h",
+    "min": 0,
+    "median": 0,
+    "max": 11
+   },
+   "metrobus_wait_s.NW": {
+    "label_pt": "Metrobus parado antes do cruzamento noroeste (média por paragem)",
+    "unit": "s",
+    "min": 16.5,
+    "median": 18.5,
+    "max": 21.0
+   },
+   "metrobus_wait_s.SE": {
+    "label_pt": "Metrobus parado antes do cruzamento sudeste (média por paragem)",
+    "unit": "s",
+    "min": 15.33,
+    "median": 18.5,
+    "max": 22.0
+   },
+   "metrobus_delay_s.mean": {
+    "label_pt": "Atraso médio do metrobus na zona",
+    "unit": "s",
+    "min": 12.4,
+    "median": 14.2,
+    "max": 15.98
+   },
+   "standing_pct.S_O_outer": {
+    "label_pt": "Tempo com veículos parados na via de saída para a ponte",
+    "unit": "%",
+    "min": 1.1,
+    "median": 2.4,
+    "max": 4.4
+   },
+   "standing_pct.S_inner": {
+    "label_pt": "Tempo com veículos parados na via interior do lado do rio",
+    "unit": "%",
+    "min": 1.3,
+    "median": 3.4,
+    "max": 4.3
+   },
+   "standing_pct.N_L1_outer": {
+    "label_pt": "Tempo com veículos parados na via exterior (lado da cidade)",
+    "unit": "%",
+    "min": 0.1,
+    "median": 0.1,
+    "max": 0.4
+   },
+   "standing_pct.E_O_outer": {
+    "label_pt": "Tempo com veículos parados na via exterior (topo sudeste)",
+    "unit": "%",
+    "min": 0.5,
+    "median": 1.5,
+    "max": 2.8
+   },
+   "exit_queue_max_veh.BRIDGE": {
+    "label_pt": "Fila máxima para a saída da ponte",
+    "unit": "veíc.",
+    "min": 6,
+    "median": 9,
+    "max": 11
+   },
+   "exit_queue_max_veh.NW": {
+    "label_pt": "Fila máxima para a saída noroeste",
+    "unit": "veíc.",
+    "min": 3,
+    "median": 6,
+    "max": 11
+   },
+   "exit_queue_max_veh.SE": {
+    "label_pt": "Fila máxima para a saída sudeste",
+    "unit": "veíc.",
+    "min": 4,
+    "median": 6,
+    "max": 9
+   },
+   "entry_queue_max_m.NW": {
+    "label_pt": "Fila máxima na entrada noroeste",
+    "unit": "m",
+    "min": 60.5,
+    "median": 79.9,
+    "max": 110.1
+   },
+   "entry_queue_max_m.SE": {
+    "label_pt": "Fila máxima na entrada sudeste",
+    "unit": "m",
+    "min": 70.4,
+    "median": 100.4,
+    "max": 230.7
+   },
+   "entry_queue_max_m.BRIDGE": {
+    "label_pt": "Fila máxima na entrada da ponte",
+    "unit": "m",
+    "min": 31.8,
+    "median": 54.2,
+    "max": 80.1
+   },
+   "gridlock_runs": {
+    "label_pt": "Corridas em que o modelo bloqueou (de 9)",
+    "unit": "corridas",
+    "min": 0,
+    "median": 0,
+    "max": 0,
+    "of": 9
+   }
+  }
+ },
+ {
+  "file": "data/sim_base_p30.json",
+  "scenario": "base_p30",
+  "label_pt": "Situação atual, procura +30 %",
+  "assumptions_pt": [
+   "Rede como construída; procura de veículos e de peões +30 % (o vídeo é fora de ponta).",
+   "Modelo de microssimulação SUMO construído sobre a geometria medida (marcações, linhas de paragem, caixas do metrobus). Os resultados são o que o modelo sugere, não medições.",
+   "Procura de veículos: matriz origem–destino medida no vídeo (14:13–14:33, fora de ponta), 2029 veíc./h; chegadas aleatórias.",
+   "Peões: contagens medidas por passadeira (82 a 364 peões/h). Só atravessam com verde; atravessamentos com vermelho não modelados.",
+   "Os tempos dos semáforos não se veem no vídeo. As passadeiras são modeladas com botoneira e cada resultado é um intervalo sobre três regulações plausíveis (verde mínimo para veículos entre chamadas de 60, 90 ou 120 s; 15 s de vermelho para veículos por chamada) e três sementes aleatórias.",
+   "O metrobus tem prioridade nos cruzamentos com o anel (pedido a 45 m), 18 m, sem paragem na Portagem; cerca de 9 passagens/h por sentido.",
+   "Todos os veículos gerais são carros de 5 m (na realidade 18 % são carrinhas, motos, autocarros e pesados).",
+   "O modelo não está validado para filas: reproduz o tempo com veículos parados na via de saída para a ponte, mas exagera outras filas (ver tabela de calibração). Comparações entre cenários são mais fiáveis do que valores absolutos."
+  ],
+  "summary": {
+   "throughput_in_vph.NW": 601,
+   "throughput_in_vph.SE": 1195,
+   "throughput_in_vph.BRIDGE": 638,
+   "throughput_out_vph.NW": 829,
+   "throughput_out_vph.SE": 572,
+   "throughput_out_vph.BRIDGE": 1021,
+   "delay_s.SE->BRIDGE": 71.7,
+   "delay_s.SE->NW": 34.2,
+   "delay_s.NW->BRIDGE": 23.0,
+   "delay_s.NW->SE": 236.5,
+   "delay_s.BRIDGE->NW": 47.6,
+   "delay_s.BRIDGE->SE": 25.2,
+   "box_stopped_s_per_h.NW": 589,
+   "box_stopped_s_per_h.SE": 295,
+   "metrobus_wait_s.NW": 20.5,
+   "metrobus_wait_s.SE": 47.6,
+   "metrobus_delay_s.mean": 30.8,
+   "standing_pct.S_O_outer": 27.3,
+   "standing_pct.S_inner": 30.4,
+   "standing_pct.N_L1_outer": 11.3,
+   "standing_pct.E_O_outer": 22.9,
+   "exit_queue_max_veh.BRIDGE": 24,
+   "exit_queue_max_veh.NW": 10,
+   "exit_queue_max_veh.SE": 5,
+   "entry_queue_max_m.NW": 169.8,
+   "entry_queue_max_m.SE": 230.7,
+   "entry_queue_max_m.BRIDGE": 167.6,
+   "gridlock_runs": 6
+  },
+  "range": {
+   "throughput_in_vph.NW": {
+    "label_pt": "Entradas, noroeste",
+    "unit": "veíc./h",
+    "min": 409,
+    "median": 601,
+    "max": 785
+   },
+   "throughput_in_vph.SE": {
+    "label_pt": "Entradas, sudeste",
+    "unit": "veíc./h",
+    "min": 689,
+    "median": 1195,
+    "max": 1268
+   },
+   "throughput_in_vph.BRIDGE": {
+    "label_pt": "Entradas, ponte",
+    "unit": "veíc./h",
+    "min": 297,
+    "median": 638,
+    "max": 659
+   },
+   "throughput_out_vph.NW": {
+    "label_pt": "Saídas, noroeste",
+    "unit": "veíc./h",
+    "min": 540,
+    "median": 829,
+    "max": 848
+   },
+   "throughput_out_vph.SE": {
+    "label_pt": "Saídas, sudeste",
+    "unit": "veíc./h",
+    "min": 237,
+    "median": 572,
+    "max": 710
+   },
+   "throughput_out_vph.BRIDGE": {
+    "label_pt": "Saídas, ponte",
+    "unit": "veíc./h",
+    "min": 460,
+    "median": 1021,
+    "max": 1118
+   },
+   "delay_s.SE->BRIDGE": {
+    "label_pt": "Atraso médio sudeste → ponte",
+    "unit": "s",
+    "min": 22.04,
+    "median": 71.7,
+    "max": 307.71
+   },
+   "delay_s.SE->NW": {
+    "label_pt": "Atraso médio sudeste → noroeste",
+    "unit": "s",
+    "min": 16.68,
+    "median": 34.2,
+    "max": 106.25
+   },
+   "delay_s.NW->BRIDGE": {
+    "label_pt": "Atraso médio noroeste → ponte",
+    "unit": "s",
+    "min": 15.65,
+    "median": 23.0,
+    "max": 243.14
+   },
+   "delay_s.NW->SE": {
+    "label_pt": "Atraso médio noroeste → sudeste",
+    "unit": "s",
+    "min": 79.33,
+    "median": 236.5,
+    "max": 405.98
+   },
+   "delay_s.BRIDGE->NW": {
+    "label_pt": "Atraso médio ponte → noroeste",
+    "unit": "s",
+    "min": 18.68,
+    "median": 47.6,
+    "max": 339.07
+   },
+   "delay_s.BRIDGE->SE": {
+    "label_pt": "Atraso médio ponte → sudeste",
+    "unit": "s",
+    "min": 10.13,
+    "median": 25.2,
+    "max": 230.96
+   },
+   "box_stopped_s_per_h.NW": {
+    "label_pt": "Caixa do metrobus noroeste ocupada por veículo parado",
+    "unit": "s/h",
+    "min": 80,
+    "median": 589,
+    "max": 2134
+   },
+   "box_stopped_s_per_h.SE": {
+    "label_pt": "Caixa do metrobus sudeste ocupada por veículo parado",
+    "unit": "s/h",
+    "min": 3,
+    "median": 295,
+    "max": 2344
+   },
+   "metrobus_wait_s.NW": {
+    "label_pt": "Metrobus parado antes do cruzamento noroeste (média por paragem)",
+    "unit": "s",
+    "min": 10.5,
+    "median": 20.5,
+    "max": 162.25
+   },
+   "metrobus_wait_s.SE": {
+    "label_pt": "Metrobus parado antes do cruzamento sudeste (média por paragem)",
+    "unit": "s",
+    "min": 12.33,
+    "median": 47.6,
+    "max": 148.25
+   },
+   "metrobus_delay_s.mean": {
+    "label_pt": "Atraso médio do metrobus na zona",
+    "unit": "s",
+    "min": 15.94,
+    "median": 30.8,
+    "max": 205.49
+   },
+   "standing_pct.S_O_outer": {
+    "label_pt": "Tempo com veículos parados na via de saída para a ponte",
+    "unit": "%",
+    "min": 12.2,
+    "median": 27.3,
+    "max": 65.7
+   },
+   "standing_pct.S_inner": {
+    "label_pt": "Tempo com veículos parados na via interior do lado do rio",
+    "unit": "%",
+    "min": 9.8,
+    "median": 30.4,
+    "max": 68.7
+   },
+   "standing_pct.N_L1_outer": {
+    "label_pt": "Tempo com veículos parados na via exterior (lado da cidade)",
+    "unit": "%",
+    "min": 5.0,
+    "median": 11.3,
+    "max": 21.7
+   },
+   "standing_pct.E_O_outer": {
+    "label_pt": "Tempo com veículos parados na via exterior (topo sudeste)",
+    "unit": "%",
+    "min": 8.5,
+    "median": 22.9,
+    "max": 69.4
+   },
+   "exit_queue_max_veh.BRIDGE": {
+    "label_pt": "Fila máxima para a saída da ponte",
+    "unit": "veíc.",
+    "min": 8,
+    "median": 24,
+    "max": 25
+   },
+   "exit_queue_max_veh.NW": {
+    "label_pt": "Fila máxima para a saída noroeste",
+    "unit": "veíc.",
+    "min": 10,
+    "median": 10,
+    "max": 13
+   },
+   "exit_queue_max_veh.SE": {
+    "label_pt": "Fila máxima para a saída sudeste",
+    "unit": "veíc.",
+    "min": 3,
+    "median": 5,
+    "max": 7
+   },
+   "entry_queue_max_m.NW": {
+    "label_pt": "Fila máxima na entrada noroeste",
+    "unit": "m",
+    "min": 169.8,
+    "median": 169.8,
+    "max": 169.8
+   },
+   "entry_queue_max_m.SE": {
+    "label_pt": "Fila máxima na entrada sudeste",
+    "unit": "m",
+    "min": 152.8,
+    "median": 230.7,
+    "max": 230.7
+   },
+   "entry_queue_max_m.BRIDGE": {
+    "label_pt": "Fila máxima na entrada da ponte",
+    "unit": "m",
+    "min": 50.1,
+    "median": 167.6,
+    "max": 209.2
+   },
+   "gridlock_runs": {
+    "label_pt": "Corridas em que o modelo bloqueou (de 9)",
+    "unit": "corridas",
+    "min": 6,
+    "median": 6,
+    "max": 6,
+    "of": 9
+   }
+  }
+ },
+ {
+  "file": "data/sim_v4_p30.json",
+  "scenario": "v4_p30",
+  "label_pt": "V4, procura +30 %",
+  "assumptions_pt": [
+   "V1 + V2 + V3; procura de veículos e de peões +30 %.",
+   "Modelo de microssimulação SUMO construído sobre a geometria medida (marcações, linhas de paragem, caixas do metrobus). Os resultados são o que o modelo sugere, não medições.",
+   "Procura de veículos: matriz origem–destino medida no vídeo (14:13–14:33, fora de ponta), 2029 veíc./h; chegadas aleatórias.",
+   "Peões: contagens medidas por passadeira (82 a 364 peões/h). Só atravessam com verde; atravessamentos com vermelho não modelados.",
+   "Os tempos dos semáforos não se veem no vídeo. As passadeiras são modeladas com botoneira e cada resultado é um intervalo sobre três regulações plausíveis (verde mínimo para veículos entre chamadas de 60, 90 ou 120 s; 15 s de vermelho para veículos por chamada) e três sementes aleatórias.",
+   "O metrobus tem prioridade nos cruzamentos com o anel (pedido a 45 m), 18 m, sem paragem na Portagem; cerca de 9 passagens/h por sentido.",
+   "Todos os veículos gerais são carros de 5 m (na realidade 18 % são carrinhas, motos, autocarros e pesados).",
+   "O modelo não está validado para filas: reproduz o tempo com veículos parados na via de saída para a ponte, mas exagera outras filas (ver tabela de calibração). Comparações entre cenários são mais fiáveis do que valores absolutos."
+  ],
+  "summary": {
+   "throughput_in_vph.NW": 734,
+   "throughput_in_vph.SE": 1223,
+   "throughput_in_vph.BRIDGE": 638,
+   "throughput_out_vph.NW": 843,
+   "throughput_out_vph.SE": 699,
+   "throughput_out_vph.BRIDGE": 1034,
+   "delay_s.SE->BRIDGE": 29.3,
+   "delay_s.SE->NW": 17.5,
+   "delay_s.NW->BRIDGE": 13.0,
+   "delay_s.NW->SE": 77.3,
+   "delay_s.BRIDGE->NW": 19.9,
+   "delay_s.BRIDGE->SE": 10.1,
+   "box_stopped_s_per_h.NW": 59,
+   "box_stopped_s_per_h.SE": 4,
+   "metrobus_wait_s.NW": 17.0,
+   "metrobus_wait_s.SE": 16.0,
+   "metrobus_delay_s.mean": 15.9,
+   "standing_pct.S_O_outer": 4.9,
+   "standing_pct.S_inner": 7.4,
+   "standing_pct.N_L1_outer": 0.3,
+   "standing_pct.E_O_outer": 3.1,
+   "exit_queue_max_veh.BRIDGE": 11,
+   "exit_queue_max_veh.NW": 7,
+   "exit_queue_max_veh.SE": 7,
+   "entry_queue_max_m.NW": 169.8,
+   "entry_queue_max_m.SE": 190.4,
+   "entry_queue_max_m.BRIDGE": 54.2,
+   "gridlock_runs": 0
+  },
+  "range": {
+   "throughput_in_vph.NW": {
+    "label_pt": "Entradas, noroeste",
+    "unit": "veíc./h",
+    "min": 716,
+    "median": 734,
+    "max": 794
+   },
+   "throughput_in_vph.SE": {
+    "label_pt": "Entradas, sudeste",
+    "unit": "veíc./h",
+    "min": 1195,
+    "median": 1223,
+    "max": 1268
+   },
+   "throughput_in_vph.BRIDGE": {
+    "label_pt": "Entradas, ponte",
+    "unit": "veíc./h",
+    "min": 622,
+    "median": 638,
+    "max": 659
+   },
+   "throughput_out_vph.NW": {
+    "label_pt": "Saídas, noroeste",
+    "unit": "veíc./h",
+    "min": 817,
+    "median": 843,
+    "max": 853
+   },
+   "throughput_out_vph.SE": {
+    "label_pt": "Saídas, sudeste",
+    "unit": "veíc./h",
+    "min": 645,
+    "median": 699,
+    "max": 718
+   },
+   "throughput_out_vph.BRIDGE": {
+    "label_pt": "Saídas, ponte",
+    "unit": "veíc./h",
+    "min": 1025,
+    "median": 1034,
+    "max": 1116
+   },
+   "delay_s.SE->BRIDGE": {
+    "label_pt": "Atraso médio sudeste → ponte",
+    "unit": "s",
+    "min": 23.11,
+    "median": 29.3,
+    "max": 36.78
+   },
+   "delay_s.SE->NW": {
+    "label_pt": "Atraso médio sudeste → noroeste",
+    "unit": "s",
+    "min": 15.94,
+    "median": 17.5,
+    "max": 21.47
+   },
+   "delay_s.NW->BRIDGE": {
+    "label_pt": "Atraso médio noroeste → ponte",
+    "unit": "s",
+    "min": 12.07,
+    "median": 13.0,
+    "max": 18.01
+   },
+   "delay_s.NW->SE": {
+    "label_pt": "Atraso médio noroeste → sudeste",
+    "unit": "s",
+    "min": 55.27,
+    "median": 77.3,
+    "max": 169.72
+   },
+   "delay_s.BRIDGE->NW": {
+    "label_pt": "Atraso médio ponte → noroeste",
+    "unit": "s",
+    "min": 17.45,
+    "median": 19.9,
+    "max": 22.31
+   },
+   "delay_s.BRIDGE->SE": {
+    "label_pt": "Atraso médio ponte → sudeste",
+    "unit": "s",
+    "min": 9.59,
+    "median": 10.1,
+    "max": 13.78
+   },
+   "box_stopped_s_per_h.NW": {
+    "label_pt": "Caixa do metrobus noroeste ocupada por veículo parado",
+    "unit": "s/h",
+    "min": 41,
+    "median": 59,
+    "max": 72
+   },
+   "box_stopped_s_per_h.SE": {
+    "label_pt": "Caixa do metrobus sudeste ocupada por veículo parado",
+    "unit": "s/h",
+    "min": 2,
+    "median": 4,
+    "max": 12
+   },
+   "metrobus_wait_s.NW": {
+    "label_pt": "Metrobus parado antes do cruzamento noroeste (média por paragem)",
+    "unit": "s",
+    "min": 15.0,
+    "median": 17.0,
+    "max": 20.0
+   },
+   "metrobus_wait_s.SE": {
+    "label_pt": "Metrobus parado antes do cruzamento sudeste (média por paragem)",
+    "unit": "s",
+    "min": 14.0,
+    "median": 16.0,
+    "max": 20.33
+   },
+   "metrobus_delay_s.mean": {
+    "label_pt": "Atraso médio do metrobus na zona",
+    "unit": "s",
+    "min": 12.94,
+    "median": 15.9,
+    "max": 19.44
+   },
+   "standing_pct.S_O_outer": {
+    "label_pt": "Tempo com veículos parados na via de saída para a ponte",
+    "unit": "%",
+    "min": 3.8,
+    "median": 4.9,
+    "max": 10.6
+   },
+   "standing_pct.S_inner": {
+    "label_pt": "Tempo com veículos parados na via interior do lado do rio",
+    "unit": "%",
+    "min": 6.2,
+    "median": 7.4,
+    "max": 9.6
+   },
+   "standing_pct.N_L1_outer": {
+    "label_pt": "Tempo com veículos parados na via exterior (lado da cidade)",
+    "unit": "%",
+    "min": 0.0,
+    "median": 0.3,
+    "max": 0.5
+   },
+   "standing_pct.E_O_outer": {
+    "label_pt": "Tempo com veículos parados na via exterior (topo sudeste)",
+    "unit": "%",
+    "min": 2.4,
+    "median": 3.1,
+    "max": 5.3
+   },
+   "exit_queue_max_veh.BRIDGE": {
+    "label_pt": "Fila máxima para a saída da ponte",
+    "unit": "veíc.",
+    "min": 10,
+    "median": 11,
+    "max": 12
+   },
+   "exit_queue_max_veh.NW": {
+    "label_pt": "Fila máxima para a saída noroeste",
+    "unit": "veíc.",
+    "min": 6,
+    "median": 7,
+    "max": 12
+   },
+   "exit_queue_max_veh.SE": {
+    "label_pt": "Fila máxima para a saída sudeste",
+    "unit": "veíc.",
+    "min": 5,
+    "median": 7,
+    "max": 8
+   },
+   "entry_queue_max_m.NW": {
+    "label_pt": "Fila máxima na entrada noroeste",
+    "unit": "m",
+    "min": 155.1,
+    "median": 169.8,
+    "max": 169.8
+   },
+   "entry_queue_max_m.SE": {
+    "label_pt": "Fila máxima na entrada sudeste",
+    "unit": "m",
+    "min": 115.4,
+    "median": 190.4,
+    "max": 230.7
+   },
+   "entry_queue_max_m.BRIDGE": {
+    "label_pt": "Fila máxima na entrada da ponte",
+    "unit": "m",
+    "min": 46.7,
+    "median": 54.2,
+    "max": 65.1
+   },
+   "gridlock_runs": {
+    "label_pt": "Corridas em que o modelo bloqueou (de 9)",
+    "unit": "corridas",
+    "min": 0,
+    "median": 0,
+    "max": 0,
+    "of": 9
+   }
+  }
+ }
+]
