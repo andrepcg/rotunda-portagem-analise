@@ -1,0 +1,4 @@
+cf.txt
+*.token
+.env
+.DS_Store

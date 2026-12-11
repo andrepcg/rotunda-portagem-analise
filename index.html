@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rotunda da Portagem · análise de tráfego a partir de filmagem por drone</title>
+<meta name="description" content="Análise independente da rotunda do Largo da Portagem, em Coimbra, a partir de 19 minutos de filmagem por drone: reprodução do trânsito real, constatações com provas, fluxos, semáforos e simulação.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2212%22 fill=%22none%22 stroke=%22%23e0702e%22 stroke-width=%226%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/site.css">
+<link rel="preload" href="data/tracks.json" as="fetch" crossorigin="anonymous">
+<link rel="preload" href="data/ortho.jpg" as="image">
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Saltar para o conteúdo</a>
+
+<header class="topbar">
+  <a class="brand" href="#topo"><span class="brand-mark" aria-hidden="true"></span>Rotunda da Portagem</a>
+  <nav aria-label="Secções">
+    <a href="#reproducao">Reprodução</a>
+    <a href="#constatacoes">Constatações</a>
+    <a href="#fluxos">Fluxos</a>
+    <a href="#semaforos">Semáforos</a>
+    <a href="#simulacao">Simulação</a>
+    <a href="#metodo">Método</a>
+  </nav>
+  <button id="theme-toggle" class="btn btn-quiet" type="button">Tema</button>
+</header>
+
+<main id="conteudo">
+  <div id="sample-banner" class="sample-banner" hidden role="note">Texto provisório: o texto definitivo (content/pt.json) ainda não está disponível.</div>
+
+  <section class="masthead" id="topo">
+    <p class="kicker">Análise de tráfego · Coimbra</p>
+    <h1 id="title">Rotunda da Portagem</h1>
+    <p class="dek" id="subtitle"></p>
+    <p class="byline" id="meta-line"></p>
+    <p class="notice" hidden></p>
+    <div class="pdf-slot"></div>
+  </section>
+
+  <section id="reproducao" class="hero" aria-labelledby="h-reproducao">
+    <h2 id="h-reproducao" class="visually-hidden">Reprodução do trânsito real</h2>
+    <div class="hero-main">
+      <div class="stage" id="hero-stage">
+        <canvas id="hero-canvas" tabindex="0" role="img"
+          aria-label="Reprodução animada do trânsito real filmado na rotunda, vista de cima. Espaço: reproduzir ou pausar; setas: avançar ou recuar 5 segundos."></canvas>
+        <p class="loading">A carregar 19 minutos de trajetórias…</p>
+        <div class="zoom" role="group" aria-label="Zoom">
+          <button class="btn icon" id="zoom-in" type="button" aria-label="Aproximar">+</button>
+          <button class="btn icon" id="zoom-out" type="button" aria-label="Afastar">−</button>
+          <button class="btn icon" id="zoom-reset" type="button" aria-label="Vista inicial">⟲</button>
+        </div>
+      </div>
+      <div class="transport">
+        <button class="btn icon play" id="hero-play" type="button" aria-label="Reproduzir"></button>
+        <span class="clock" id="hero-clock" title="Tempo da filmagem">0:00</span>
+        <div class="scrub-wrap">
+          <input type="range" id="hero-scrub" aria-label="Tempo da filmagem" min="0" max="1" step="0.2" value="0">
+          <div class="ticks" id="hero-ticks" aria-hidden="true"></div>
+        </div>
+        <label class="speed"><span class="visually-hidden">Velocidade</span>
+          <select id="hero-speed">
+            <option value="1">1×</option><option value="2" selected>2×</option><option value="4">4×</option><option value="8">8×</option><option value="16">16×</option>
+          </select>
+        </label>
+      </div>
+      <p class="hero-status"><span id="hero-count"></span> <span id="pick-info" aria-live="polite">Toque num veículo ou peão para ver o percurso.</span></p>
+    </div>
+
+    <aside class="panel" aria-label="Filtros e camadas">
+      <fieldset>
+        <legend>Origem → destino</legend>
+        <div class="od-selects">
+          <label><span>De</span><select id="f-origin">
+            <option value="*">Qualquer</option><option value="NW">NO (Av. Emídio Navarro)</option><option value="SE">SE (Av. Emídio Navarro)</option><option value="BRIDGE">Ponte de Santa Clara</option><option value="none">Desconhecida</option></select></label>
+          <label><span>Para</span><select id="f-dest">
+            <option value="*">Qualquer</option><option value="NW">NO (Av. Emídio Navarro)</option><option value="SE">SE (Av. Emídio Navarro)</option><option value="BRIDGE">Ponte de Santa Clara</option><option value="none">Desconhecido</option></select></label>
+        </div>
+        <p class="small muted">Os peões não têm origem/destino: só aparecem com «Qualquer».</p>
+      </fieldset>
+      <fieldset>
+        <legend>Tipo</legend>
+        <label class="check"><input type="checkbox" name="kind" value="car" checked> Ligeiros</label>
+        <label class="check"><input type="checkbox" name="kind" value="van" checked> Carrinhas e pesados</label>
+        <label class="check"><input type="checkbox" name="kind" value="bus" checked> Autocarros e Metrobus</label>
+        <label class="check"><input type="checkbox" name="kind" value="moto" checked> Motos e bicicletas</label>
+        <label class="check"><input type="checkbox" name="kind" value="ped" checked> Peões</label>
+      </fieldset>
+      <fieldset>
+        <legend>Camadas</legend>
+        <label class="check"><input type="checkbox" id="ov-lanes"> Mapa de vias e passadeiras</label>
+        <label class="check"><input type="checkbox" id="ov-boxes" checked> Travessias do corredor do Metrobus</label>
+        <label class="check"><input type="checkbox" id="ov-solid"> Linha contínua do lado do rio</label>
+        <label class="check"><input type="checkbox" id="ov-heads"> Semáforos (32)</label>
+        <label class="check"><input type="checkbox" id="ov-labels" checked> Nomes das vias</label>
+      </fieldset>
+      <div class="legend" aria-label="Legenda">
+        <p class="legend-title">Cor = para onde vai</p>
+        <ul>
+          <li><span class="sw" style="background:#ffc23d"></span>NO (Av. Emídio Navarro)</li>
+          <li><span class="sw" style="background:#4cc9f0"></span>SE (Av. Emídio Navarro)</li>
+          <li><span class="sw" style="background:#f15bb5"></span>Ponte de Santa Clara</li>
+          <li><span class="sw" style="background:#d9d4c7"></span>Destino fora da imagem</li>
+          <li><span class="sw sw-ped"></span>Peão</li>
+          <li><span class="tick-key t-block"></span>Bloqueio da travessia · <span class="tick-key t-bus"></span>Metrobus</li>
+        </ul>
+      </div>
+      <button class="btn btn-quiet small" id="hero-link" type="button">Ligação para este momento</button>
+    </aside>
+  </section>
+
+  <section id="resumo" class="prose-section" aria-labelledby="h-resumo">
+    <h2 id="h-resumo">Em resumo</h2>
+    <div id="resumo-corpo" class="prose lead"></div>
+    <div class="status-key" aria-label="Como ler o estado de cada constatação">
+      <p><span class="badge s-ok"><span class="badge-icon" aria-hidden="true"></span>Provado</span> confirmado nos dados e nas imagens.</p>
+      <p><span class="badge s-part"><span class="badge-icon" aria-hidden="true"></span>Parcialmente provado</span> uma parte confirmada, outra depende de juízo técnico.</p>
+      <p><span class="badge s-no"><span class="badge-icon" aria-hidden="true"></span>Não provado · hipótese</span> suspeitamos, mas esta filmagem não o prova.</p>
+    </div>
+  </section>
+
+  <section id="constatacoes" aria-labelledby="h-constatacoes">
+    <h2 id="h-constatacoes">Constatações</h2>
+    <ol id="constatacoes-indice" class="toc"></ol>
+    <div id="constatacoes-lista"></div>
+  </section>
+
+  <section id="fluxos" aria-labelledby="h-fluxos">
+    <h2 id="h-fluxos">Fluxos</h2>
+    <p class="section-dek">Por onde entram e saem os veículos, e quantos peões usam cada passadeira.</p>
+    <details class="tech"><summary>Os números dos fluxos em detalhe</summary><div id="fluxos-texto" class="prose"></div></details>
+    <div id="fluxos-corpo"><p class="loading">A carregar…</p></div>
+    <div class="two-col">
+      <div><h3 class="h-small">Veículos por ramo (por hora)</h3><div id="fluxos-ramos"></div></div>
+      <div><h3 class="h-small">Matriz origem–destino</h3><div id="fluxos-matriz"></div></div>
+    </div>
+    <h3 class="h-small">Peões por passadeira (por hora)</h3>
+    <div class="two-col">
+      <figure id="peoes-mapa" class="peds-map"></figure>
+      <div id="peoes-barras"></div>
+    </div>
+  </section>
+
+  <section id="semaforos" aria-labelledby="h-semaforos">
+    <h2 id="h-semaforos">Semáforos: a vista do condutor</h2>
+    <p class="section-dek">Há 32 semáforos em 23 postes. Escolha um percurso e mova o condutor: veja quantos semáforos tem à frente e quantos são para ele.</p>
+    <div id="semaforos-corpo"><p class="loading">A carregar…</p></div>
+    <details class="tech"><summary>Inventário dos 32 semáforos <span class="muted">tipo, função atribuída, confiança</span></summary><div id="semaforos-tabela"></div></details>
+  </section>
+
+  <section id="simulacao" aria-labelledby="h-simulacao">
+    <h2 id="h-simulacao">Simulação</h2>
+    <div class="callout warn" role="note"><strong>Atenção:</strong> o modelo reproduz os volumes medidos, mas <strong>não está validado para filas nem bloqueios</strong>, e os tempos dos semáforos são estimados. Os resultados são <strong>intervalos</strong> para comparar cenários, não previsões.</div>
+    <div id="sim-texto" class="prose"></div>
+    <div id="sim-corpo"><p class="loading">A carregar…</p></div>
+  </section>
+
+  <section id="recomendacoes" aria-labelledby="h-recomendacoes">
+    <h2 id="h-recomendacoes">Recomendações</h2>
+    <ul id="recomendacoes-lista" class="recs"></ul>
+  </section>
+
+  <section id="metodo" aria-labelledby="h-metodo">
+    <h2 id="h-metodo">Método, normas e limites</h2>
+    <details class="tech"><summary>Como foi feito</summary><div id="metodo-corpo" class="prose"></div></details>
+    <details class="tech"><summary>Normas e recomendações técnicas</summary><div id="normas-corpo" class="prose"></div></details>
+    <details class="tech"><summary>Limites desta análise</summary><div id="limites-corpo" class="prose"></div></details>
+    <details class="tech" id="faltaria"><summary>O que faltaria para provar as hipóteses</summary><div id="faltaria-corpo" class="prose"></div></details>
+    <details class="tech"><summary>Glossário</summary><div id="glossario-corpo" class="prose"></div></details>
+    <details class="tech"><summary>Dados abertos</summary><div class="prose">
+      <p>Todos os dados usados nesta página podem ser descarregados:</p>
+      <ul>
+        <li><a href="data/tracks.json">tracks.json</a>: trajetórias (19 min, coordenadas métricas locais, 0,1 m, 5 amostras por segundo).</li>
+        <li><a href="data/events.json">events.json</a>: eventos usados nas constatações (travessias da linha, bloqueios, filas, semáforos).</li>
+        <li><a href="data/zones.json">zones.json</a>: mapa de vias, linhas, travessias e passadeiras.</li>
+        <li><a href="data/ortho.jpg">ortho.jpg</a>: imagem aérea sem veículos, no mesmo referencial.</li>
+      </ul>
+      <p>O tempo indicado em toda a página é o tempo da filmagem (minutos:segundos desde o início do primeiro vídeo).</p>
+    </div></details>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="pdf-slot"></div>
+  <p class="notice" hidden></p>
+  <p class="small muted" id="site-url"></p>
+  <p class="small muted">Análise independente a partir de filmagem por drone. Sem cookies nem rastreadores.</p>
+</footer>
+</body>
+</html>

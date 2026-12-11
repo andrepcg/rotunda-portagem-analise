@@ -1,0 +1,126 @@
+{
+  "meta": {
+    "title": "Rotunda da Portagem: o que a filmagem mostra",
+    "subtitle": "Texto provisório (amostra). O texto definitivo será carregado de content/pt.json.",
+    "date": "dezembro de 2026",
+    "location": "Largo da Portagem, Coimbra",
+    "footage": "19 minutos de filmagem por drone, fora da hora de ponta"
+  },
+  "summary": [
+    "Texto de amostra. Esta página reproduz o trânsito real filmado na rotunda e mostra, para cada constatação, as provas que a sustentam.",
+    "As constatações marcadas como hipótese não foram provadas com esta filmagem."
+  ],
+  "findings": [
+    {
+      "id": "C1a",
+      "title": "Carros parados em cima do corredor do Metrobus",
+      "plain": "Quando a fila da saída para a ponte cresce, há carros que param em cima da travessia do corredor do Metrobus. Vimos isto uma vez, durante 32 segundos.",
+      "status": "provado",
+      "numbers": [{"label": "episódios", "value": "1"}, {"label": "duração", "value": "32 s"}, {"label": "do tempo filmado", "value": "2,8 %"}],
+      "media": [{"type": "video", "src": "media/c1a_nw_box_block.mp4", "caption": "Episódio de bloqueio (amostra)."}],
+      "details_md": "Texto técnico de amostra.\n\n- ponto 1\n- ponto 2",
+      "limits_md": "Um único episódio, fora da hora de ponta."
+    },
+    {
+      "id": "C1b",
+      "title": "O bloqueio atrasa o Metrobus",
+      "plain": "Pensamos que isto atrasa o Metrobus em horas de maior movimento, mas não o conseguimos provar: nenhuma das 6 passagens coincidiu com um bloqueio.",
+      "status": "não provado",
+      "numbers": [{"label": "passagens do Metrobus", "value": "6"}, {"label": "durante um bloqueio", "value": "0"}],
+      "media": [],
+      "details_md": "Texto técnico de amostra.",
+      "limits_md": "Não observado nesta filmagem."
+    },
+    {
+      "id": "C2a",
+      "title": "Uma linha contínua dentro da rotunda",
+      "plain": "Do lado do rio há uma linha contínua com cerca de 32 m entre as vias da rotunda. As recomendações portuguesas dizem que isto nunca se deve usar dentro de uma rotunda.",
+      "status": "provado",
+      "numbers": [{"label": "comprimento", "value": "32 m"}, {"label": "troço misto", "value": "4,9 m"}],
+      "media": [{"type": "image", "src": "media/mixed_line.jpg", "caption": "Linha mista (amostra)."}],
+      "details_md": "Texto técnico de amostra.",
+      "limits_md": "Recomendação técnica, não lei."
+    },
+    {
+      "id": "C2b",
+      "title": "Condutores pisam a linha contínua para chegar à ponte",
+      "plain": "Quem vem de SE para a ponte pela via interior tem de atravessar a linha contínua para chegar à via de saída.",
+      "status": "provado",
+      "numbers": [{"label": "veículos", "value": "21 de 155"}, {"label": "percentagem", "value": "14 %"}],
+      "media": [{"type": "video", "src": "media/c2b_se_bridge_solid.mp4", "caption": "Atravessamento da linha contínua (amostra)."}],
+      "details_md": "Texto técnico de amostra.",
+      "limits_md": "Amostra de 19 minutos."
+    },
+    {
+      "id": "C2c",
+      "title": "Quem entra do NO e segue para SE tem de cruzar a linha",
+      "plain": "Todos os condutores que entram do noroeste e seguem para sudeste cruzam a linha. Só é permitido num troço tracejado de 4,9 m.",
+      "status": "provado",
+      "numbers": [{"label": "cruzam", "value": "83 de 83"}, {"label": "depois do tracejado", "value": "18"}],
+      "media": [{"type": "video", "src": "media/c2c_nw_se_entry.mp4", "caption": "Entrada NO → SE (amostra)."}],
+      "details_md": "Texto técnico de amostra.",
+      "limits_md": "Precisão de posição de 0,3 a 0,5 m."
+    },
+    {
+      "id": "C3a",
+      "title": "Quase não há espaço entre a rotunda e as passadeiras",
+      "plain": "As passadeiras com semáforo das saídas estão quase coladas à rotunda. Um carro parado no vermelho fica logo dentro do anel.",
+      "status": "provado",
+      "numbers": [{"label": "saída para a ponte", "value": "0,9–1,8 m"}, {"label": "recomendado", "value": "≥ 20 m"}],
+      "media": [],
+      "details_md": "Texto técnico de amostra.",
+      "limits_md": "Depende da convenção do limite do anel na saída NO."
+    },
+    {
+      "id": "C3b",
+      "title": "Carros parados nas vias da rotunda",
+      "plain": "Os carros à espera nas passadeiras das saídas ficam parados nas vias de circulação da rotunda.",
+      "status": "provado",
+      "numbers": [{"label": "via de saída para a ponte", "value": "22 % do tempo"}, {"label": "máximo", "value": "5 veículos"}],
+      "media": [{"type": "video", "src": "media/c3b_bridge_exit_queue.mp4", "caption": "Fila na saída para a ponte (amostra)."}],
+      "details_md": "Texto técnico de amostra.",
+      "limits_md": "O estado dos semáforos não é visível."
+    },
+    {
+      "id": "C4a",
+      "title": "Muitos semáforos à vista, poucos se aplicam",
+      "plain": "Do lado do rio, um condutor vê até 15 semáforos à frente; só 2 são para ele.",
+      "status": "parcialmente provado",
+      "numbers": [{"label": "semáforos", "value": "32"}, {"label": "à vista (máx.)", "value": "15"}, {"label": "aplicáveis", "value": "2"}],
+      "media": [{"type": "image", "src": "media/heads_overlay.jpg", "caption": "Inventário de semáforos (amostra)."}],
+      "details_md": "Texto técnico de amostra.",
+      "limits_md": "As funções dos semáforos são juízo nosso."
+    },
+    {
+      "id": "C4b",
+      "title": "O excesso de semáforos causa erros",
+      "plain": "Pensamos que o excesso de semáforos confunde os condutores, mas não o conseguimos provar.",
+      "status": "não provado",
+      "numbers": [],
+      "media": [],
+      "details_md": "Texto técnico de amostra.",
+      "limits_md": "Sem prova comportamental."
+    },
+    {
+      "id": "C5a",
+      "title": "Muitos peões nas passadeiras",
+      "plain": "A passadeira mais usada é a da saída NO, com cerca de 364 peões por hora.",
+      "status": "provado",
+      "numbers": [{"label": "saída NO", "value": "364/h"}],
+      "media": [],
+      "details_md": "Texto técnico de amostra.",
+      "limits_md": "19 minutos extrapolados para uma hora."
+    }
+  ],
+  "method_md": "Texto de amostra sobre o método.\n\n1. Filmagem\n2. Deteção\n3. Seguimento",
+  "standards_md": "Texto de amostra sobre normas.",
+  "simulation_md": "Texto de amostra sobre a simulação. O modelo não está validado para filas.",
+  "recommendations": [
+    {"title": "Recomendação de amostra", "plain": "Texto provisório.", "basis": "medido", "details_md": "Detalhe de amostra."},
+    {"title": "Outra recomendação", "plain": "Texto provisório.", "basis": "norma", "details_md": "Detalhe de amostra."}
+  ],
+  "glossary": [
+    {"term": "Linha mista", "def": "Linha contínua com tracejado ao lado: só se pode cruzar do lado do tracejado."},
+    {"term": "veíc/h", "def": "Veículos por hora."}
+  ]
+}
