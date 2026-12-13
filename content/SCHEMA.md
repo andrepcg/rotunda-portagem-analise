@@ -12,3 +12,5 @@
    method_md, standards_md, simulation_md, recommendations:[{title,plain,basis: "medido"|"modelo"|"norma", details_md}], glossary:[{term,def}]}
 - media/  evidence clips (h264 mp4, <25 MB each) and images
 - pt.json also carries (added by the text agent, the site must render them): flows_md, limits_md, missing_md ("o que faltaria para provar"), meta.url, meta.notice
+- data/notes.json  annotated maps (scripts/dimensions.py): {<key: C6|overview>: {view:{x0,x1,y0,y1}, notes:[{n, title, text, level: bad|warn|info, finding?, at:[x,y] (marker), shapes:[{type: line|poly, pts:[[x,y]...], arrows?, label?, lpos?, ghost?}]}]}}
+- pt.json also carries revisions:[{version, date, changes:[text]}] (newest first; footer + PDF page) and findings[].figure {src (relative to analysis/report), caption} used only by the PDF.

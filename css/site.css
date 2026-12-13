@@ -336,3 +336,26 @@ svg.has-hl .flow:not(.hl) { opacity: .12; }
 .chg-keep_clear::after { background: repeating-linear-gradient(45deg, #ffd400 0 1.4px, transparent 1.4px 5px), repeating-linear-gradient(-45deg, #ffd400 0 1.4px, transparent 1.4px 5px), rgba(255,212,0,.16); outline: 1.5px solid #ffd400; }
 .chg-detector::after { inset: 2px 0; background: rgba(255,122,26,.6); }
 .chg-line_dashed::after { inset: 40% 3px auto; height: 3px; background: repeating-linear-gradient(90deg, #fff 0 6px, transparent 6px 10px); }
+
+/* annotated maps (notesMap) */
+.notes-map { display: grid; grid-template-columns: minmax(0, 3fr) minmax(16rem, 2fr); gap: 1.2rem; align-items: start; margin: 1rem 0; }
+@media (max-width: 60rem) { .notes-map { grid-template-columns: 1fr; } }
+.notes-map .nm { --c: #9aa4b2; transition: opacity .15s; }
+.notes-map .lv-bad { --c: #e5484d; } .notes-map .lv-warn { --c: #f5a524; }
+.notes-map .nm polygon { fill: var(--c); fill-opacity: .4; stroke: var(--c); stroke-width: .3; }
+.notes-map .nm polyline { fill: none; stroke: var(--c); stroke-width: .45; stroke-linecap: round; }
+.notes-map .nm polyline.ghost { stroke: #cfd6de; stroke-dasharray: 1 .8; }
+.nm-label { font: 700 1.9px var(--sans); fill: #fff; stroke: var(--c); stroke-width: .9px; paint-order: stroke; text-anchor: middle; dominant-baseline: middle; }
+.nm-pin { cursor: pointer; outline: none; }
+.nm-pin circle { fill: var(--c); stroke: #fff; stroke-width: .35; }
+.nm-pin text { font: 700 2.4px var(--sans); fill: #fff; text-anchor: middle; }
+.notes-map.focus .nm:not(.on) { opacity: .25; }
+.notes-map .nm.on polygon { fill-opacity: .65; } .notes-map .nm.on polyline { stroke-width: .7; }
+.notes-map .nm.on .nm-pin circle { stroke-width: .6; }
+.nm-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+@media (min-width: 60rem) { .notes-map > svg { position: sticky; top: 1rem; } }
+.nm-list li { display: flex; gap: .7rem; padding: .55rem .7rem; border-radius: var(--radius); border: 1px solid var(--rule); cursor: default; outline: none; transition: background .15s, border-color .15s; }
+.nm-list li.on, .nm-list li:focus-visible { background: rgba(255,255,255,.06); border-color: currentColor; }
+.nm-list p { margin: .25rem 0; font-size: .92em; }
+.nm-num { flex: none; width: 1.6rem; height: 1.6rem; border-radius: 50%; display: grid; place-items: center; font-weight: 700; color: #fff; background: #9aa4b2; }
+.nm-list .lv-bad .nm-num { background: #e5484d; } .nm-list .lv-warn .nm-num { background: #f5a524; }

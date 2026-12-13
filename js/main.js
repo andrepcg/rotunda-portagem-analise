@@ -29,7 +29,7 @@ const ARM_LABELS = [
 ];
 const VIEWS = { // per-finding animated view; unknown ids fall back on their prefix
   C1a: 'box', C1b: 'bus', C2a: 'solid', C2b: 'solid:inner->outer', C2c: 'solid:outer->inner', C3a: 'storage', C3b: 'ring',
-  C1: 'box', C2: 'solid', C3: 'storage+ring', C4: 'signals', C5: 'peds',
+  C1: 'box', C2: 'solid', C3: 'storage+ring', C4: 'signals', C5: 'peds', C6: 'notes:C6',
 };
 const STATUS = {
   ok: { label: 'Provado', note: 'Confirmado nos dados e nas imagens.' },
@@ -46,6 +46,7 @@ const contentP = getJSON('content/pt.json').then((c) => ({ c, sample: false }))
   .catch(() => getJSON('content/pt.sample.json').then((c) => ({ c, sample: true })));
 const zonesP = getJSON('data/zones.json');
 const eventsP = getJSON('data/events.json');
+const notesP = getJSON('data/notes.json');
 const orthoP = loadImage('data/ortho.jpg');
 const tracksP = getJSON('data/tracks.json');
 
@@ -64,6 +65,7 @@ Promise.all([tracksP, zonesP, eventsP, orthoP, contentP]).then(([tj, z, ev, img,
   initHero();
   for (const f of c.findings || []) mountView(f);
   lazy($('#simulacao'), initSim);
+  notesMap($('#mapa-problemas'), 'overview');
 }).catch(fail('#hero-stage'));
 checkPdf();
 
@@ -146,6 +148,7 @@ function renderContent({ c, sample }) {
   }
   if (!(c.recommendations || []).length) rec.append(h(`<li class="placeholder">Recomendações em preparação.</li>`));
 
+  $('#revisoes-corpo').innerHTML = (c.revisions || []).map((r) => `<h4>Versão ${esc(r.version)} · ${esc(r.date)}</h4><ul>${r.changes.map((x) => `<li>${inline(x)}</li>`).join('')}</ul>`).join('');
   $('#metodo-corpo').innerHTML = md(c.method_md) || '<p class="placeholder">Em preparação.</p>';
   $('#normas-corpo').innerHTML = md(c.standards_md) || '<p class="placeholder">Em preparação.</p>';
   $('#limites-corpo').innerHTML = md(c.limits_md) || (c.findings || []).filter((f) => f.limits_md)
@@ -293,7 +296,7 @@ function mountView(f) {
   for (const part of kind.split('+')) {
     const [name, arg] = part.split(':'), sub = h('<div class="subview"></div>');
     el.append(sub);
-    try { ({ box: viewBox, bus: viewBus, solid: viewSolid, storage: viewStorage, ring: viewRing, signals: viewLink, peds: viewLink })[name](sub, arg, name); }
+    try { ({ box: viewBox, bus: viewBus, solid: viewSolid, storage: viewStorage, ring: viewRing, signals: viewLink, peds: viewLink, notes: notesMap })[name](sub, arg, name); }
     catch (e) { console.error(e); sub.remove(); }
   }
 }
@@ -502,6 +505,36 @@ function mapSvg(view, inner, aria) {
   return `<svg class="map" viewBox="${view.x0} ${-view.y1} ${view.x1 - view.x0} ${view.y1 - view.y0}" role="img" aria-label="${esc(aria)}">
     <image href="data/ortho.jpg" x="${E().x0}" y="${-E().y1}" width="${E().x1 - E().x0}" height="${E().y1 - E().y0}" preserveAspectRatio="none"/>
     <rect x="${view.x0}" y="${-view.y1}" width="${view.x1 - view.x0}" height="${view.y1 - view.y0}" class="veil"/>${inner}</svg>`;
+}
+
+// ---- annotated maps (data/notes.json, scripts/dimensions.py): numbered notes, hover/focus links map <-> list ------
+function notesMap(el, key) {
+  if (!el) return;
+  notesP.then((N) => {
+    const set = N[key]; if (!set) { el.remove(); return; }
+    const P = (p) => `${p[0]},${-p[1]}`;
+    const shape = (s) => {
+      if (s.type === 'poly') return `<polygon points="${s.pts.map(P).join(' ')}"/>`;
+      const a = s.pts[0], b = s.pts[s.pts.length - 1], k = s.lpos ?? 0.5, m = [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k];
+      return `<polyline points="${s.pts.map(P).join(' ')}" class="${s.ghost ? 'ghost' : ''}"${s.arrows ? ' marker-start="url(#nm-a)" marker-end="url(#nm-a)"' : ''}/>` +
+        (s.label && !s.ghost ? `<text class="nm-label" x="${m[0]}" y="${-m[1]}">${esc(s.label)}</text>` : '');
+    };
+    const defs = `<defs><marker id="nm-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="context-stroke"/></marker></defs>`;
+    const inner = defs + set.notes.map((n) => `<g class="nm lv-${n.level}" data-n="${n.n}">${n.shapes.map(shape).join('')}
+      <g class="nm-pin" transform="translate(${n.at[0]},${-n.at[1]})" tabindex="0" role="button" aria-label="Nota ${n.n}: ${esc(n.title)}"><circle r="2.3"/><text dy=".85">${n.n}</text></g></g>`).join('');
+    el.innerHTML = `<div class="notes-map">${mapSvg(set.view, inner, key === 'overview' ? 'Mapa com a localização de cada problema' : 'Mapa das dimensões da rotunda com notas numeradas')}
+      <ol class="nm-list">${set.notes.map((n) => `<li data-n="${n.n}" tabindex="0" class="lv-${n.level}"><span class="nm-num">${n.n}</span><div><strong>${esc(n.title)}</strong>
+        <p>${esc(n.text)}</p>${n.finding ? `<a href="#f-${esc(n.finding)}">Ver a constatação</a>` : ''}</div></li>`).join('')}</ol></div>`;
+    const box = el.querySelector('.notes-map');
+    const on = (n) => { box.classList.toggle('focus', !!n); box.querySelectorAll('[data-n]').forEach((x) => x.classList.toggle('on', x.dataset.n === n)); };
+    box.querySelectorAll('[data-n]').forEach((x) => {
+      x.addEventListener('mouseenter', () => on(x.dataset.n)); x.addEventListener('mouseleave', () => on(null));
+      x.addEventListener('focusin', () => on(x.dataset.n)); x.addEventListener('focusout', () => on(null));
+    });
+    box.querySelectorAll('.nm-pin').forEach((p) => p.addEventListener('click', () => {
+      const li = box.querySelector(`li[data-n="${p.parentNode.dataset.n}"]`); li.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); li.focus({ preventScroll: true });
+    }));
+  }).catch((e) => { console.error(e); el.remove(); });
 }
 
 function initFlows() {

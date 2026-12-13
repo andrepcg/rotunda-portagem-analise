@@ -127,6 +127,9 @@
   <section id="resumo" class="prose-section" aria-labelledby="h-resumo">
     <h2 id="h-resumo">Em resumo</h2>
     <div id="resumo-corpo" class="prose lead"></div>
+    <h3 class="map-title">Onde estão os problemas</h3>
+    <p class="muted small">Passe o cursor (ou toque) numa nota para a localizar no mapa.</p>
+    <div id="mapa-problemas"></div>
     <div class="status-key" aria-label="Como ler o estado de cada constatação">
       <p><span class="badge s-ok"><span class="badge-icon" aria-hidden="true"></span>Provado</span> confirmado nos dados e nas imagens.</p>
       <p><span class="badge s-part"><span class="badge-icon" aria-hidden="true"></span>Parcialmente provado</span> uma parte confirmada, outra depende de juízo técnico.</p>
@@ -198,6 +201,7 @@
 <footer class="footer">
   <div class="pdf-slot"></div>
   <p class="notice" hidden></p>
+  <details class="tech" id="revisoes"><summary>Revisões</summary><div class="prose" id="revisoes-corpo"></div></details>
   <p class="small muted" id="autor"></p>
   <p class="small muted" id="site-url"></p>
   <p class="small muted">Análise independente a partir de filmagem por drone. Sem cookies nem rastreadores.</p>
